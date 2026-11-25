@@ -63,7 +63,7 @@ def createApp(ragService: TroubleshootingSystem) -> FastAPI:
             "API per analizzare incidenti tecnici in applicazioni backend "
             "a microservizi tramite una pipeline RAG."
         ),
-        version="0.4.0",
+        version="0.5.0",
     )
 
     # Istanzio il controller REST
