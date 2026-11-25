@@ -1,0 +1,39 @@
+{
+  "model_id": "unsloth/Ministral-3-8B-Instruct-2512-unsloth-bnb-4bit",
+  "model_revision": "20b41a4990a9eac0ffafa76478c3a56859391156",
+  "gpu": "Tesla T4",
+  "seed": 42,
+  "epochs": 2,
+  "max_length": 2048,
+  "learning_rate": 0.0001,
+  "batch_size": 1,
+  "gradient_accumulation_steps": 4,
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "train_examples": 64,
+  "validation_examples": 16,
+  "dataset_sha256": {
+    "troubleshooting_train.json": "8dad3b4656e92dbe535d81aca7dfcbeb31e29e42c66771075e3c2d091ce104fd",
+    "troubleshooting_validation.json": "c6274b24f591b8a9e716b78adcea346a6d747cc77131686502680f96e48bfde5"
+  },
+  "optimizer_steps": 32,
+  "best_checkpoint": "/content/fine_tuning_outputs/ministral-20261125-134703-569858/checkpoints/checkpoint-32",
+  "validation_loss_before": 1.9016733169555664,
+  "validation_loss_after": 1.1775486469268799,
+  "training_metrics": {
+    "train_runtime": 565.5627,
+    "train_samples_per_second": 0.226,
+    "train_steps_per_second": 0.057,
+    "total_flos": 8785872862101504.0,
+    "train_loss": 1.273967206478119,
+    "epoch": 2.0
+  },
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "unsloth": "2026.11.11",
+    "transformers": "5.17.0",
+    "trl": "1.15.0",
+    "peft": "0.22.0",
+    "bitsandbytes": "0.50.2"
+  }
+}

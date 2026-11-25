@@ -1,0 +1,5 @@
+FROM "./Ministral-3-8B-Instruct-2512.Q4_K_M.gguf"
+PARAMETER temperature 0
+PARAMETER seed 42
+PARAMETER num_ctx 4096
+PARAMETER num_predict 3072
