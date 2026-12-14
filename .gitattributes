@@ -1,0 +1,6 @@
+# I manifesti SFT registrano l'hash dei dataset con terminatori CRLF.
+thesis_evidence/dataset/*.jsonl text eol=crlf
+thesis_evidence/dataset/catalog.csv text eol=crlf
+
+# Gli hash delle evidenze sono calcolati sui byte originali.
+thesis_evidence/sft_runs/** -text

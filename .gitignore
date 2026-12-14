@@ -16,3 +16,21 @@ htmlcov/
 Thumbs.db
 data/vector_store/
 results/
+
+# Impostazioni locali e file temporanei degli editor
+.env.*
+!.env.example
+*.swp
+*.swo
+~$*.xlsx
+
+# Pesi e checkpoint locali del fine-tuning
+/fineTuning/model/*.gguf
+/fineTuning/**/checkpoint-*/
+
+# Archivi di trasferimento e lock rigenerabili dei run
+/pilot_*.zip
+/test_completo_*.zip
+/thesis_evidence/sft_runs/**/pacchetto_sft*.zip
+/thesis_evidence/sft_runs/**/pacchetto_valutazione_qualitativa_sft.zip
+/thesis_evidence/sft_runs/*/.lock
