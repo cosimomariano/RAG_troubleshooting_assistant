@@ -1,0 +1,4 @@
+{"timestamp": "2026-12-13T11:44:03.235582+00:00", "event": "start", "message": "Avvio caso", "group": "development_E0", "case_id": "dev_payment_unreachable_exact_01", "phase": "measured"}
+{"timestamp": "2026-12-13T11:44:59.660299+00:00", "event": "saved", "message": "Risposta salvata", "group": "development_E0", "case_id": "dev_payment_unreachable_exact_01"}
+{"timestamp": "2026-12-13T11:45:25.999617+00:00", "event": "start", "message": "Avvio caso", "group": "development_E4", "case_id": "dev_payment_unreachable_exact_01", "phase": "measured"}
+{"timestamp": "2026-12-13T11:45:34.036563+00:00", "event": "saved", "message": "Risposta salvata", "group": "development_E4", "case_id": "dev_payment_unreachable_exact_01"}

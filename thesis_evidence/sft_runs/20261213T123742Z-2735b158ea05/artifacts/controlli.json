@@ -1,0 +1,27 @@
+{
+  "run_id": "20261213T123742Z-2735b158ea05",
+  "split": "development",
+  "counts": {
+    "completed": 50,
+    "missing": 0,
+    "failed": 0
+  },
+  "warmup_started": 5,
+  "gpu_samples_by_phase": {
+    "warmup": 67,
+    "measured": 400
+  },
+  "campaign_wall_seconds": 502.584749,
+  "invalid_citation_cases": [
+    {
+      "configuration": "E0",
+      "case_id": "dev_cart_failure_exact_01",
+      "citations": "FONTE_1",
+      "empty_answer": false,
+      "no_citations": false,
+      "no_citations_with_sources": false,
+      "invalid_citations": "FONTE_1",
+      "missing_headings": ""
+    }
+  ]
+}

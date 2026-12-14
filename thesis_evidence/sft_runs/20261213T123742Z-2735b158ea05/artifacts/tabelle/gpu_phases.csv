@@ -1,0 +1,11 @@
+configuration,phase,samples
+E0,measured,71
+E0,warmup,36
+E1,measured,78
+E1,warmup,8
+E2,measured,85
+E2,warmup,8
+E3,measured,85
+E3,warmup,7
+E4,measured,81
+E4,warmup,8

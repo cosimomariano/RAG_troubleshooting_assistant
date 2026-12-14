@@ -1,0 +1,500 @@
+{"timestamp": "2026-12-13T13:20:38.823124+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_payment_unreachable_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:20:44.095828+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_payment_unreachable_01"}
+{"timestamp": "2026-12-13T13:20:44.100816+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_payment_unreachable_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:20:50.596843+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_payment_unreachable_02"}
+{"timestamp": "2026-12-13T13:20:50.599358+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_payment_unreachable_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:20:56.831110+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_payment_unreachable_03"}
+{"timestamp": "2026-12-13T13:20:56.833618+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_payment_unreachable_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:21:04.578355+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_payment_unreachable_04"}
+{"timestamp": "2026-12-13T13:21:04.583887+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_payment_unreachable_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:21:09.988289+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_payment_unreachable_05"}
+{"timestamp": "2026-12-13T13:21:09.991787+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_payment_unreachable_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:21:17.358338+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_payment_unreachable_06"}
+{"timestamp": "2026-12-13T13:21:17.359657+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_payment_unreachable_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:21:25.038555+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_payment_unreachable_07"}
+{"timestamp": "2026-12-13T13:21:25.042870+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_payment_unreachable_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:21:32.085142+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_payment_unreachable_08"}
+{"timestamp": "2026-12-13T13:21:32.087315+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_payment_unreachable_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:21:39.352843+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_payment_unreachable_09"}
+{"timestamp": "2026-12-13T13:21:39.355855+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_payment_unreachable_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:21:47.457882+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_payment_unreachable_10"}
+{"timestamp": "2026-12-13T13:21:47.459557+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_payment_failure_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:21:54.597891+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_payment_failure_01"}
+{"timestamp": "2026-12-13T13:21:54.599892+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_payment_failure_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:22:01.983427+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_payment_failure_02"}
+{"timestamp": "2026-12-13T13:22:01.986427+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_payment_failure_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:22:07.433262+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_payment_failure_03"}
+{"timestamp": "2026-12-13T13:22:07.436265+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_payment_failure_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:22:15.369258+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_payment_failure_04"}
+{"timestamp": "2026-12-13T13:22:15.371768+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_payment_failure_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:22:22.352552+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_payment_failure_05"}
+{"timestamp": "2026-12-13T13:22:22.354552+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_payment_failure_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:22:29.147875+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_payment_failure_06"}
+{"timestamp": "2026-12-13T13:22:29.151103+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_payment_failure_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:22:36.604166+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_payment_failure_07"}
+{"timestamp": "2026-12-13T13:22:36.608226+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_payment_failure_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:22:44.141263+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_payment_failure_08"}
+{"timestamp": "2026-12-13T13:22:44.143798+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_payment_failure_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:22:52.052270+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_payment_failure_09"}
+{"timestamp": "2026-12-13T13:22:52.054890+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_payment_failure_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:22:59.509830+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_payment_failure_10"}
+{"timestamp": "2026-12-13T13:22:59.512789+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_cart_failure_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:23:05.830975+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_cart_failure_01"}
+{"timestamp": "2026-12-13T13:23:05.832975+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_cart_failure_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:23:12.871102+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_cart_failure_02"}
+{"timestamp": "2026-12-13T13:23:12.874609+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_cart_failure_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:23:19.642716+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_cart_failure_03"}
+{"timestamp": "2026-12-13T13:23:19.646903+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_cart_failure_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:23:26.867872+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_cart_failure_04"}
+{"timestamp": "2026-12-13T13:23:26.871391+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_cart_failure_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:23:33.233053+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_cart_failure_05"}
+{"timestamp": "2026-12-13T13:23:33.235052+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_cart_failure_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:23:39.888800+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_cart_failure_06"}
+{"timestamp": "2026-12-13T13:23:39.890809+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_cart_failure_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:23:47.085748+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_cart_failure_07"}
+{"timestamp": "2026-12-13T13:23:47.087749+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_cart_failure_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:23:54.651538+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_cart_failure_08"}
+{"timestamp": "2026-12-13T13:23:54.653635+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_cart_failure_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:24:00.346097+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_cart_failure_09"}
+{"timestamp": "2026-12-13T13:24:00.348755+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_cart_failure_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:24:07.556167+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_cart_failure_10"}
+{"timestamp": "2026-12-13T13:24:07.558673+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_product_catalog_failure_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:24:14.429022+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_product_catalog_failure_01"}
+{"timestamp": "2026-12-13T13:24:14.432020+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_product_catalog_failure_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:24:20.770943+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_product_catalog_failure_02"}
+{"timestamp": "2026-12-13T13:24:20.773930+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_product_catalog_failure_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:24:26.373867+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_product_catalog_failure_03"}
+{"timestamp": "2026-12-13T13:24:26.376864+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_product_catalog_failure_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:24:33.743061+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_product_catalog_failure_04"}
+{"timestamp": "2026-12-13T13:24:33.746810+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_product_catalog_failure_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:24:40.428104+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_product_catalog_failure_05"}
+{"timestamp": "2026-12-13T13:24:40.429105+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_product_catalog_failure_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:24:46.731476+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_product_catalog_failure_06"}
+{"timestamp": "2026-12-13T13:24:46.735835+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_product_catalog_failure_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:24:54.081087+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_product_catalog_failure_07"}
+{"timestamp": "2026-12-13T13:24:54.081087+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_product_catalog_failure_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:25:00.274154+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_product_catalog_failure_08"}
+{"timestamp": "2026-12-13T13:25:00.277339+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_product_catalog_failure_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:25:06.750916+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_product_catalog_failure_09"}
+{"timestamp": "2026-12-13T13:25:06.755124+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_product_catalog_failure_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:25:13.584244+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_product_catalog_failure_10"}
+{"timestamp": "2026-12-13T13:25:13.588284+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_product_catalog_lock_contention_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:25:20.354087+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_product_catalog_lock_contention_01"}
+{"timestamp": "2026-12-13T13:25:20.358093+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_product_catalog_lock_contention_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:25:27.122278+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_product_catalog_lock_contention_02"}
+{"timestamp": "2026-12-13T13:25:27.122278+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_product_catalog_lock_contention_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:25:34.210733+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_product_catalog_lock_contention_03"}
+{"timestamp": "2026-12-13T13:25:34.213107+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_product_catalog_lock_contention_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:25:41.157722+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_product_catalog_lock_contention_04"}
+{"timestamp": "2026-12-13T13:25:41.161080+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_product_catalog_lock_contention_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:25:47.735253+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_product_catalog_lock_contention_05"}
+{"timestamp": "2026-12-13T13:25:47.735253+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_product_catalog_lock_contention_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:25:54.475768+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_product_catalog_lock_contention_06"}
+{"timestamp": "2026-12-13T13:25:54.477771+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_product_catalog_lock_contention_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:26:01.210480+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_product_catalog_lock_contention_07"}
+{"timestamp": "2026-12-13T13:26:01.213267+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_product_catalog_lock_contention_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:26:07.672401+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_product_catalog_lock_contention_08"}
+{"timestamp": "2026-12-13T13:26:07.675094+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_product_catalog_lock_contention_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:26:14.499036+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_product_catalog_lock_contention_09"}
+{"timestamp": "2026-12-13T13:26:14.503070+00:00", "event": "start", "message": "Avvio caso", "group": "test_E0", "case_id": "test_product_catalog_lock_contention_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:26:22.133967+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E0", "case_id": "test_product_catalog_lock_contention_10"}
+{"timestamp": "2026-12-13T13:26:22.419907+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_payment_unreachable_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:26:29.645877+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_payment_unreachable_01"}
+{"timestamp": "2026-12-13T13:26:29.647996+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_payment_unreachable_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:26:37.426198+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_payment_unreachable_02"}
+{"timestamp": "2026-12-13T13:26:37.429618+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_payment_unreachable_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:26:46.026992+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_payment_unreachable_03"}
+{"timestamp": "2026-12-13T13:26:46.073405+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_payment_unreachable_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:26:54.303628+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_payment_unreachable_04"}
+{"timestamp": "2026-12-13T13:26:54.304637+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_payment_unreachable_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:27:02.025757+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_payment_unreachable_05"}
+{"timestamp": "2026-12-13T13:27:02.027761+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_payment_unreachable_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:27:09.288982+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_payment_unreachable_06"}
+{"timestamp": "2026-12-13T13:27:09.291228+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_payment_unreachable_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:27:17.510376+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_payment_unreachable_07"}
+{"timestamp": "2026-12-13T13:27:17.510376+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_payment_unreachable_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:27:24.526197+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_payment_unreachable_08"}
+{"timestamp": "2026-12-13T13:27:24.528760+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_payment_unreachable_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:27:32.762120+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_payment_unreachable_09"}
+{"timestamp": "2026-12-13T13:27:32.762120+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_payment_unreachable_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:27:40.544681+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_payment_unreachable_10"}
+{"timestamp": "2026-12-13T13:27:40.546692+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_payment_failure_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:27:47.732768+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_payment_failure_01"}
+{"timestamp": "2026-12-13T13:27:47.736350+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_payment_failure_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:27:54.803834+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_payment_failure_02"}
+{"timestamp": "2026-12-13T13:27:54.807908+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_payment_failure_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:28:03.250878+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_payment_failure_03"}
+{"timestamp": "2026-12-13T13:28:03.254885+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_payment_failure_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:28:11.614145+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_payment_failure_04"}
+{"timestamp": "2026-12-13T13:28:11.614145+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_payment_failure_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:28:19.188357+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_payment_failure_05"}
+{"timestamp": "2026-12-13T13:28:19.188357+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_payment_failure_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:28:26.684468+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_payment_failure_06"}
+{"timestamp": "2026-12-13T13:28:26.688118+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_payment_failure_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:28:34.216480+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_payment_failure_07"}
+{"timestamp": "2026-12-13T13:28:34.221814+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_payment_failure_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:28:41.294082+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_payment_failure_08"}
+{"timestamp": "2026-12-13T13:28:41.298127+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_payment_failure_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:28:49.124914+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_payment_failure_09"}
+{"timestamp": "2026-12-13T13:28:49.129455+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_payment_failure_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:28:56.421285+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_payment_failure_10"}
+{"timestamp": "2026-12-13T13:28:56.425331+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_cart_failure_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:29:03.665659+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_cart_failure_01"}
+{"timestamp": "2026-12-13T13:29:03.669381+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_cart_failure_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:29:10.981184+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_cart_failure_02"}
+{"timestamp": "2026-12-13T13:29:10.981184+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_cart_failure_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:29:19.004394+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_cart_failure_03"}
+{"timestamp": "2026-12-13T13:29:19.004394+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_cart_failure_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:29:26.193135+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_cart_failure_04"}
+{"timestamp": "2026-12-13T13:29:26.197294+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_cart_failure_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:29:34.012008+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_cart_failure_05"}
+{"timestamp": "2026-12-13T13:29:34.015046+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_cart_failure_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:29:41.404643+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_cart_failure_06"}
+{"timestamp": "2026-12-13T13:29:41.408730+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_cart_failure_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:29:49.820877+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_cart_failure_07"}
+{"timestamp": "2026-12-13T13:29:49.824737+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_cart_failure_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:29:56.659400+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_cart_failure_08"}
+{"timestamp": "2026-12-13T13:29:56.661911+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_cart_failure_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:30:04.225779+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_cart_failure_09"}
+{"timestamp": "2026-12-13T13:30:04.227526+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_cart_failure_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:30:12.535681+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_cart_failure_10"}
+{"timestamp": "2026-12-13T13:30:12.535681+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_product_catalog_failure_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:30:19.642249+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_product_catalog_failure_01"}
+{"timestamp": "2026-12-13T13:30:19.649278+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_product_catalog_failure_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:30:27.208442+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_product_catalog_failure_02"}
+{"timestamp": "2026-12-13T13:30:27.208442+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_product_catalog_failure_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:30:33.507286+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_product_catalog_failure_03"}
+{"timestamp": "2026-12-13T13:30:33.509043+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_product_catalog_failure_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:30:41.549064+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_product_catalog_failure_04"}
+{"timestamp": "2026-12-13T13:30:41.553157+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_product_catalog_failure_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:30:48.916427+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_product_catalog_failure_05"}
+{"timestamp": "2026-12-13T13:30:48.919125+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_product_catalog_failure_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:30:55.164968+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_product_catalog_failure_06"}
+{"timestamp": "2026-12-13T13:30:55.167472+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_product_catalog_failure_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:31:03.481580+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_product_catalog_failure_07"}
+{"timestamp": "2026-12-13T13:31:03.485668+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_product_catalog_failure_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:31:10.730569+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_product_catalog_failure_08"}
+{"timestamp": "2026-12-13T13:31:10.734579+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_product_catalog_failure_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:31:18.958485+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_product_catalog_failure_09"}
+{"timestamp": "2026-12-13T13:31:18.960089+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_product_catalog_failure_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:31:26.773675+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_product_catalog_failure_10"}
+{"timestamp": "2026-12-13T13:31:26.779574+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_product_catalog_lock_contention_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:31:35.117558+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_product_catalog_lock_contention_01"}
+{"timestamp": "2026-12-13T13:31:35.119306+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_product_catalog_lock_contention_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:31:43.107492+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_product_catalog_lock_contention_02"}
+{"timestamp": "2026-12-13T13:31:43.109349+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_product_catalog_lock_contention_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:31:51.008486+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_product_catalog_lock_contention_03"}
+{"timestamp": "2026-12-13T13:31:51.010569+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_product_catalog_lock_contention_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:31:58.898132+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_product_catalog_lock_contention_04"}
+{"timestamp": "2026-12-13T13:31:58.902136+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_product_catalog_lock_contention_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:32:06.672018+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_product_catalog_lock_contention_05"}
+{"timestamp": "2026-12-13T13:32:06.676050+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_product_catalog_lock_contention_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:32:13.846193+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_product_catalog_lock_contention_06"}
+{"timestamp": "2026-12-13T13:32:13.849344+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_product_catalog_lock_contention_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:32:22.468414+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_product_catalog_lock_contention_07"}
+{"timestamp": "2026-12-13T13:32:22.472472+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_product_catalog_lock_contention_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:32:30.180084+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_product_catalog_lock_contention_08"}
+{"timestamp": "2026-12-13T13:32:30.183694+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_product_catalog_lock_contention_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:32:38.007721+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_product_catalog_lock_contention_09"}
+{"timestamp": "2026-12-13T13:32:38.011741+00:00", "event": "start", "message": "Avvio caso", "group": "test_E1", "case_id": "test_product_catalog_lock_contention_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:32:46.516096+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E1", "case_id": "test_product_catalog_lock_contention_10"}
+{"timestamp": "2026-12-13T13:33:04.722799+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_payment_unreachable_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:33:11.685961+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_payment_unreachable_01"}
+{"timestamp": "2026-12-13T13:33:11.687969+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_payment_unreachable_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:33:19.650014+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_payment_unreachable_02"}
+{"timestamp": "2026-12-13T13:33:19.653283+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_payment_unreachable_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:33:27.506373+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_payment_unreachable_03"}
+{"timestamp": "2026-12-13T13:33:27.506373+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_payment_unreachable_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:33:36.127487+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_payment_unreachable_04"}
+{"timestamp": "2026-12-13T13:33:36.143513+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_payment_unreachable_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:33:42.341124+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_payment_unreachable_05"}
+{"timestamp": "2026-12-13T13:33:42.341124+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_payment_unreachable_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:33:49.901135+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_payment_unreachable_06"}
+{"timestamp": "2026-12-13T13:33:49.902878+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_payment_unreachable_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:33:56.769677+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_payment_unreachable_07"}
+{"timestamp": "2026-12-13T13:33:56.773113+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_payment_unreachable_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:34:05.171717+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_payment_unreachable_08"}
+{"timestamp": "2026-12-13T13:34:05.174778+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_payment_unreachable_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:34:11.741795+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_payment_unreachable_09"}
+{"timestamp": "2026-12-13T13:34:11.744737+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_payment_unreachable_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:34:18.823498+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_payment_unreachable_10"}
+{"timestamp": "2026-12-13T13:34:18.825243+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_payment_failure_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:34:26.253465+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_payment_failure_01"}
+{"timestamp": "2026-12-13T13:34:26.254730+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_payment_failure_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:34:33.995411+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_payment_failure_02"}
+{"timestamp": "2026-12-13T13:34:34.000473+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_payment_failure_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:34:41.703063+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_payment_failure_03"}
+{"timestamp": "2026-12-13T13:34:41.706593+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_payment_failure_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:34:50.108074+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_payment_failure_04"}
+{"timestamp": "2026-12-13T13:34:50.109077+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_payment_failure_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:34:57.711997+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_payment_failure_05"}
+{"timestamp": "2026-12-13T13:34:57.716944+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_payment_failure_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:35:05.502580+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_payment_failure_06"}
+{"timestamp": "2026-12-13T13:35:05.502580+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_payment_failure_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:35:13.479980+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_payment_failure_07"}
+{"timestamp": "2026-12-13T13:35:13.482155+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_payment_failure_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:35:21.264914+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_payment_failure_08"}
+{"timestamp": "2026-12-13T13:35:21.270252+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_payment_failure_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:35:28.541165+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_payment_failure_09"}
+{"timestamp": "2026-12-13T13:35:28.543168+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_payment_failure_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:35:37.021416+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_payment_failure_10"}
+{"timestamp": "2026-12-13T13:35:37.024847+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_cart_failure_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:35:44.855463+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_cart_failure_01"}
+{"timestamp": "2026-12-13T13:35:44.855463+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_cart_failure_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:35:57.293996+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_cart_failure_02"}
+{"timestamp": "2026-12-13T13:35:57.301700+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_cart_failure_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:36:04.671703+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_cart_failure_03"}
+{"timestamp": "2026-12-13T13:36:04.672860+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_cart_failure_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:36:12.647831+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_cart_failure_04"}
+{"timestamp": "2026-12-13T13:36:12.647831+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_cart_failure_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:36:20.298382+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_cart_failure_05"}
+{"timestamp": "2026-12-13T13:36:20.301933+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_cart_failure_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:36:27.742800+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_cart_failure_06"}
+{"timestamp": "2026-12-13T13:36:27.742800+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_cart_failure_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:36:36.084313+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_cart_failure_07"}
+{"timestamp": "2026-12-13T13:36:36.088248+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_cart_failure_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:36:43.445909+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_cart_failure_08"}
+{"timestamp": "2026-12-13T13:36:43.449844+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_cart_failure_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:36:51.629195+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_cart_failure_09"}
+{"timestamp": "2026-12-13T13:36:51.646546+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_cart_failure_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:36:59.003588+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_cart_failure_10"}
+{"timestamp": "2026-12-13T13:36:59.007619+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_product_catalog_failure_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:37:05.966072+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_product_catalog_failure_01"}
+{"timestamp": "2026-12-13T13:37:05.969565+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_product_catalog_failure_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:37:13.998919+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_product_catalog_failure_02"}
+{"timestamp": "2026-12-13T13:37:14.000429+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_product_catalog_failure_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:37:21.567530+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_product_catalog_failure_03"}
+{"timestamp": "2026-12-13T13:37:21.571042+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_product_catalog_failure_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:37:29.739890+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_product_catalog_failure_04"}
+{"timestamp": "2026-12-13T13:37:29.750081+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_product_catalog_failure_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:37:37.418575+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_product_catalog_failure_05"}
+{"timestamp": "2026-12-13T13:37:37.418575+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_product_catalog_failure_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:37:44.937315+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_product_catalog_failure_06"}
+{"timestamp": "2026-12-13T13:37:44.942325+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_product_catalog_failure_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:37:52.744327+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_product_catalog_failure_07"}
+{"timestamp": "2026-12-13T13:37:52.746202+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_product_catalog_failure_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:38:00.774884+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_product_catalog_failure_08"}
+{"timestamp": "2026-12-13T13:38:00.774884+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_product_catalog_failure_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:38:09.306153+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_product_catalog_failure_09"}
+{"timestamp": "2026-12-13T13:38:09.308790+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_product_catalog_failure_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:38:17.356458+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_product_catalog_failure_10"}
+{"timestamp": "2026-12-13T13:38:17.359342+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_product_catalog_lock_contention_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:38:25.171506+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_product_catalog_lock_contention_01"}
+{"timestamp": "2026-12-13T13:38:25.173262+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_product_catalog_lock_contention_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:38:33.947886+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_product_catalog_lock_contention_02"}
+{"timestamp": "2026-12-13T13:38:33.950826+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_product_catalog_lock_contention_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:38:41.464661+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_product_catalog_lock_contention_03"}
+{"timestamp": "2026-12-13T13:38:41.466328+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_product_catalog_lock_contention_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:38:49.061603+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_product_catalog_lock_contention_04"}
+{"timestamp": "2026-12-13T13:38:49.071390+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_product_catalog_lock_contention_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:38:56.652007+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_product_catalog_lock_contention_05"}
+{"timestamp": "2026-12-13T13:38:56.654442+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_product_catalog_lock_contention_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:39:04.510703+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_product_catalog_lock_contention_06"}
+{"timestamp": "2026-12-13T13:39:04.513142+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_product_catalog_lock_contention_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:39:13.150164+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_product_catalog_lock_contention_07"}
+{"timestamp": "2026-12-13T13:39:13.152727+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_product_catalog_lock_contention_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:39:21.381221+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_product_catalog_lock_contention_08"}
+{"timestamp": "2026-12-13T13:39:21.384041+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_product_catalog_lock_contention_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:39:28.568287+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_product_catalog_lock_contention_09"}
+{"timestamp": "2026-12-13T13:39:28.571219+00:00", "event": "start", "message": "Avvio caso", "group": "test_E2", "case_id": "test_product_catalog_lock_contention_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:39:37.005106+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E2", "case_id": "test_product_catalog_lock_contention_10"}
+{"timestamp": "2026-12-13T13:39:40.156883+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_payment_unreachable_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:39:46.722158+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_payment_unreachable_01"}
+{"timestamp": "2026-12-13T13:39:46.722158+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_payment_unreachable_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:39:53.828185+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_payment_unreachable_02"}
+{"timestamp": "2026-12-13T13:39:53.832293+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_payment_unreachable_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:40:01.106190+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_payment_unreachable_03"}
+{"timestamp": "2026-12-13T13:40:01.108967+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_payment_unreachable_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:40:09.403452+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_payment_unreachable_04"}
+{"timestamp": "2026-12-13T13:40:09.406653+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_payment_unreachable_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:40:17.284472+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_payment_unreachable_05"}
+{"timestamp": "2026-12-13T13:40:17.284472+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_payment_unreachable_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:40:24.946483+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_payment_unreachable_06"}
+{"timestamp": "2026-12-13T13:40:24.951987+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_payment_unreachable_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:40:31.383910+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_payment_unreachable_07"}
+{"timestamp": "2026-12-13T13:40:31.385449+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_payment_unreachable_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:40:38.874868+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_payment_unreachable_08"}
+{"timestamp": "2026-12-13T13:40:38.877517+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_payment_unreachable_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:40:47.007412+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_payment_unreachable_09"}
+{"timestamp": "2026-12-13T13:40:47.015999+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_payment_unreachable_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:40:55.215018+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_payment_unreachable_10"}
+{"timestamp": "2026-12-13T13:40:55.221472+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_payment_failure_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:41:01.520369+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_payment_failure_01"}
+{"timestamp": "2026-12-13T13:41:01.536672+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_payment_failure_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:41:08.516331+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_payment_failure_02"}
+{"timestamp": "2026-12-13T13:41:08.519526+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_payment_failure_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:41:16.290967+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_payment_failure_03"}
+{"timestamp": "2026-12-13T13:41:16.290967+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_payment_failure_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:41:24.522728+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_payment_failure_04"}
+{"timestamp": "2026-12-13T13:41:24.522728+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_payment_failure_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:41:32.081349+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_payment_failure_05"}
+{"timestamp": "2026-12-13T13:41:32.081349+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_payment_failure_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:41:39.539002+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_payment_failure_06"}
+{"timestamp": "2026-12-13T13:41:39.539002+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_payment_failure_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:41:47.689373+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_payment_failure_07"}
+{"timestamp": "2026-12-13T13:41:47.693724+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_payment_failure_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:41:55.124488+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_payment_failure_08"}
+{"timestamp": "2026-12-13T13:41:55.126491+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_payment_failure_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:42:02.789262+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_payment_failure_09"}
+{"timestamp": "2026-12-13T13:42:02.797323+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_payment_failure_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:42:10.916136+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_payment_failure_10"}
+{"timestamp": "2026-12-13T13:42:10.920900+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_cart_failure_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:42:18.963164+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_cart_failure_01"}
+{"timestamp": "2026-12-13T13:42:18.967271+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_cart_failure_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:42:26.976068+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_cart_failure_02"}
+{"timestamp": "2026-12-13T13:42:26.978073+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_cart_failure_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:42:35.016276+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_cart_failure_03"}
+{"timestamp": "2026-12-13T13:42:35.018689+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_cart_failure_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:42:42.953990+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_cart_failure_04"}
+{"timestamp": "2026-12-13T13:42:42.956163+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_cart_failure_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:42:51.169788+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_cart_failure_05"}
+{"timestamp": "2026-12-13T13:42:51.171354+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_cart_failure_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:42:58.597541+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_cart_failure_06"}
+{"timestamp": "2026-12-13T13:42:58.600526+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_cart_failure_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:43:06.666198+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_cart_failure_07"}
+{"timestamp": "2026-12-13T13:43:06.671210+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_cart_failure_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:43:14.258183+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_cart_failure_08"}
+{"timestamp": "2026-12-13T13:43:14.262231+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_cart_failure_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:43:21.739906+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_cart_failure_09"}
+{"timestamp": "2026-12-13T13:43:21.742409+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_cart_failure_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:43:28.467108+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_cart_failure_10"}
+{"timestamp": "2026-12-13T13:43:28.470147+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_product_catalog_failure_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:43:36.552190+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_product_catalog_failure_01"}
+{"timestamp": "2026-12-13T13:43:36.552190+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_product_catalog_failure_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:43:44.085673+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_product_catalog_failure_02"}
+{"timestamp": "2026-12-13T13:43:44.087678+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_product_catalog_failure_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:43:51.950645+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_product_catalog_failure_03"}
+{"timestamp": "2026-12-13T13:43:51.971747+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_product_catalog_failure_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:43:58.366055+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_product_catalog_failure_04"}
+{"timestamp": "2026-12-13T13:43:58.368060+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_product_catalog_failure_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:44:06.528751+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_product_catalog_failure_05"}
+{"timestamp": "2026-12-13T13:44:06.528751+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_product_catalog_failure_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:44:13.836739+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_product_catalog_failure_06"}
+{"timestamp": "2026-12-13T13:44:13.838742+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_product_catalog_failure_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:44:21.921476+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_product_catalog_failure_07"}
+{"timestamp": "2026-12-13T13:44:21.921476+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_product_catalog_failure_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:44:29.705252+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_product_catalog_failure_08"}
+{"timestamp": "2026-12-13T13:44:29.708253+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_product_catalog_failure_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:44:38.124327+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_product_catalog_failure_09"}
+{"timestamp": "2026-12-13T13:44:38.127874+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_product_catalog_failure_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:44:45.885078+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_product_catalog_failure_10"}
+{"timestamp": "2026-12-13T13:44:45.885078+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_product_catalog_lock_contention_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:44:53.721989+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_product_catalog_lock_contention_01"}
+{"timestamp": "2026-12-13T13:44:53.721989+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_product_catalog_lock_contention_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:45:01.736209+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_product_catalog_lock_contention_02"}
+{"timestamp": "2026-12-13T13:45:01.738740+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_product_catalog_lock_contention_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:45:10.588740+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_product_catalog_lock_contention_03"}
+{"timestamp": "2026-12-13T13:45:10.590247+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_product_catalog_lock_contention_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:45:19.000646+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_product_catalog_lock_contention_04"}
+{"timestamp": "2026-12-13T13:45:19.003571+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_product_catalog_lock_contention_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:45:26.751140+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_product_catalog_lock_contention_05"}
+{"timestamp": "2026-12-13T13:45:26.751140+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_product_catalog_lock_contention_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:45:34.888544+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_product_catalog_lock_contention_06"}
+{"timestamp": "2026-12-13T13:45:34.890638+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_product_catalog_lock_contention_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:45:42.712455+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_product_catalog_lock_contention_07"}
+{"timestamp": "2026-12-13T13:45:42.712455+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_product_catalog_lock_contention_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:45:50.568787+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_product_catalog_lock_contention_08"}
+{"timestamp": "2026-12-13T13:45:50.571801+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_product_catalog_lock_contention_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:45:58.519600+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_product_catalog_lock_contention_09"}
+{"timestamp": "2026-12-13T13:45:58.521101+00:00", "event": "start", "message": "Avvio caso", "group": "test_E3", "case_id": "test_product_catalog_lock_contention_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:46:06.465176+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E3", "case_id": "test_product_catalog_lock_contention_10"}
+{"timestamp": "2026-12-13T13:46:16.203318+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_payment_unreachable_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:46:22.563470+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_payment_unreachable_01"}
+{"timestamp": "2026-12-13T13:46:22.575030+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_payment_unreachable_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:46:29.686868+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_payment_unreachable_02"}
+{"timestamp": "2026-12-13T13:46:29.690157+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_payment_unreachable_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:46:37.510747+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_payment_unreachable_03"}
+{"timestamp": "2026-12-13T13:46:37.515062+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_payment_unreachable_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:46:44.427263+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_payment_unreachable_04"}
+{"timestamp": "2026-12-13T13:46:44.427263+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_payment_unreachable_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:46:51.972397+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_payment_unreachable_05"}
+{"timestamp": "2026-12-13T13:46:51.972397+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_payment_unreachable_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:46:59.305651+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_payment_unreachable_06"}
+{"timestamp": "2026-12-13T13:46:59.305651+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_payment_unreachable_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:47:07.321552+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_payment_unreachable_07"}
+{"timestamp": "2026-12-13T13:47:07.323684+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_payment_unreachable_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:47:15.729165+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_payment_unreachable_08"}
+{"timestamp": "2026-12-13T13:47:15.729165+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_payment_unreachable_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:47:23.907284+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_payment_unreachable_09"}
+{"timestamp": "2026-12-13T13:47:23.910539+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_payment_unreachable_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:47:30.444523+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_payment_unreachable_10"}
+{"timestamp": "2026-12-13T13:47:30.447174+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_payment_failure_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:47:38.167369+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_payment_failure_01"}
+{"timestamp": "2026-12-13T13:47:38.167914+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_payment_failure_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:47:52.735226+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_payment_failure_02"}
+{"timestamp": "2026-12-13T13:47:52.742306+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_payment_failure_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:48:00.712143+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_payment_failure_03"}
+{"timestamp": "2026-12-13T13:48:00.712143+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_payment_failure_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:48:08.616507+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_payment_failure_04"}
+{"timestamp": "2026-12-13T13:48:08.616507+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_payment_failure_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:48:15.959076+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_payment_failure_05"}
+{"timestamp": "2026-12-13T13:48:15.963409+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_payment_failure_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:48:23.522705+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_payment_failure_06"}
+{"timestamp": "2026-12-13T13:48:23.525662+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_payment_failure_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:48:31.015256+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_payment_failure_07"}
+{"timestamp": "2026-12-13T13:48:31.019271+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_payment_failure_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:48:38.444714+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_payment_failure_08"}
+{"timestamp": "2026-12-13T13:48:38.445718+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_payment_failure_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:48:46.169912+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_payment_failure_09"}
+{"timestamp": "2026-12-13T13:48:46.171917+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_payment_failure_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:48:54.265518+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_payment_failure_10"}
+{"timestamp": "2026-12-13T13:48:54.268071+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_cart_failure_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:49:01.693259+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_cart_failure_01"}
+{"timestamp": "2026-12-13T13:49:01.701340+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_cart_failure_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:49:09.928487+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_cart_failure_02"}
+{"timestamp": "2026-12-13T13:49:09.931799+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_cart_failure_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:49:17.479872+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_cart_failure_03"}
+{"timestamp": "2026-12-13T13:49:17.483878+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_cart_failure_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:49:25.235540+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_cart_failure_04"}
+{"timestamp": "2026-12-13T13:49:25.239566+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_cart_failure_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:49:32.951810+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_cart_failure_05"}
+{"timestamp": "2026-12-13T13:49:32.952815+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_cart_failure_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:49:40.418723+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_cart_failure_06"}
+{"timestamp": "2026-12-13T13:49:40.421460+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_cart_failure_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:49:47.835488+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_cart_failure_07"}
+{"timestamp": "2026-12-13T13:49:47.836930+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_cart_failure_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:49:55.607552+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_cart_failure_08"}
+{"timestamp": "2026-12-13T13:49:55.609770+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_cart_failure_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:50:03.678590+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_cart_failure_09"}
+{"timestamp": "2026-12-13T13:50:03.685956+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_cart_failure_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:50:10.945949+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_cart_failure_10"}
+{"timestamp": "2026-12-13T13:50:10.949959+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_product_catalog_failure_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:50:18.918341+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_product_catalog_failure_01"}
+{"timestamp": "2026-12-13T13:50:18.920085+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_product_catalog_failure_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:50:26.811654+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_product_catalog_failure_02"}
+{"timestamp": "2026-12-13T13:50:26.822171+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_product_catalog_failure_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:50:34.612888+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_product_catalog_failure_03"}
+{"timestamp": "2026-12-13T13:50:34.612888+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_product_catalog_failure_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:50:44.032424+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_product_catalog_failure_04"}
+{"timestamp": "2026-12-13T13:50:44.038054+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_product_catalog_failure_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:50:50.990129+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_product_catalog_failure_05"}
+{"timestamp": "2026-12-13T13:50:50.992141+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_product_catalog_failure_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:50:58.075328+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_product_catalog_failure_06"}
+{"timestamp": "2026-12-13T13:50:58.075328+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_product_catalog_failure_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:51:05.546461+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_product_catalog_failure_07"}
+{"timestamp": "2026-12-13T13:51:05.548576+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_product_catalog_failure_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:51:13.482914+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_product_catalog_failure_08"}
+{"timestamp": "2026-12-13T13:51:13.482914+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_product_catalog_failure_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:51:23.247426+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_product_catalog_failure_09"}
+{"timestamp": "2026-12-13T13:51:23.250059+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_product_catalog_failure_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:51:31.893640+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_product_catalog_failure_10"}
+{"timestamp": "2026-12-13T13:51:31.900625+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_product_catalog_lock_contention_01", "phase": "measured"}
+{"timestamp": "2026-12-13T13:51:40.123785+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_product_catalog_lock_contention_01"}
+{"timestamp": "2026-12-13T13:51:40.125799+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_product_catalog_lock_contention_02", "phase": "measured"}
+{"timestamp": "2026-12-13T13:51:47.159638+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_product_catalog_lock_contention_02"}
+{"timestamp": "2026-12-13T13:51:47.164387+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_product_catalog_lock_contention_03", "phase": "measured"}
+{"timestamp": "2026-12-13T13:51:54.661433+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_product_catalog_lock_contention_03"}
+{"timestamp": "2026-12-13T13:51:54.661433+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_product_catalog_lock_contention_04", "phase": "measured"}
+{"timestamp": "2026-12-13T13:52:02.532780+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_product_catalog_lock_contention_04"}
+{"timestamp": "2026-12-13T13:52:02.532780+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_product_catalog_lock_contention_05", "phase": "measured"}
+{"timestamp": "2026-12-13T13:52:11.652415+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_product_catalog_lock_contention_05"}
+{"timestamp": "2026-12-13T13:52:11.654159+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_product_catalog_lock_contention_06", "phase": "measured"}
+{"timestamp": "2026-12-13T13:52:19.088647+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_product_catalog_lock_contention_06"}
+{"timestamp": "2026-12-13T13:52:19.092092+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_product_catalog_lock_contention_07", "phase": "measured"}
+{"timestamp": "2026-12-13T13:52:27.184817+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_product_catalog_lock_contention_07"}
+{"timestamp": "2026-12-13T13:52:27.187914+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_product_catalog_lock_contention_08", "phase": "measured"}
+{"timestamp": "2026-12-13T13:52:34.799808+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_product_catalog_lock_contention_08"}
+{"timestamp": "2026-12-13T13:52:34.802891+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_product_catalog_lock_contention_09", "phase": "measured"}
+{"timestamp": "2026-12-13T13:52:42.664985+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_product_catalog_lock_contention_09"}
+{"timestamp": "2026-12-13T13:52:42.669001+00:00", "event": "start", "message": "Avvio caso", "group": "test_E4", "case_id": "test_product_catalog_lock_contention_10", "phase": "measured"}
+{"timestamp": "2026-12-13T13:52:50.086381+00:00", "event": "saved", "message": "Risposta salvata", "group": "test_E4", "case_id": "test_product_catalog_lock_contention_10"}

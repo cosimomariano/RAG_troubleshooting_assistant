@@ -1,0 +1,6 @@
+configuration,n_requests,token_available,mean_input_tokens,mean_output_tokens,total_input_tokens,total_output_tokens,at_output_cap
+E0,10,10,817.8,113.5,8178,1135,0
+E1,10,10,1976.8,154.1,19768,1541,0
+E2,10,10,1993.6,165.6,19936,1656,0
+E3,10,10,1994,162.7,19940,1627,0
+E4,10,10,1935.3,164.1,19353,1641,0

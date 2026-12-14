@@ -1,0 +1,28 @@
+Riproduzione dei run SFT di dicembre 2026
+
+I manifesti nelle directory dei run registrano i parametri, le versioni e gli
+SHA-256 degli input. Il collaudo E0/E4 e il tentativo incompleto documentano
+la preparazione. Il pilota e il test misurati sono rispettivamente
+20261213T123742Z-2735b158ea05 e 20261213T132004Z-83c1137d3dd4.
+
+Il generatore è rag-thesis-ministral-sft:v1. Collocare il GGUF esportato dal
+fine-tuning in fineTuning/model/Ministral-3-8B-Instruct-2512.Q4_K_M.gguf.
+Verificare SHA-256 281bc340bb77dd108a3639cb0e7e13c0da81fe818056bd6e6a3071c6a8406ed4.
+Il notebook, il report di addestramento e il Modelfile sono in fineTuning/.
+Il riferimento per l'importazione locale dalla radice del progetto è:
+
+  ollama create rag-thesis-ministral-sft:v1 -f fineTuning/model/Modelfile
+
+L'indice locale è in data/vector_store/. Per ricostruirlo con la knowledge
+base e le versioni registrate nel manifesto usare, dalla radice:
+
+  .\.venv\Scripts\python.exe -m app.cli.index_knowledge_base
+
+Prima di dichiarare una replica, controllare che dense.index e chunks.json
+coincidano con gli SHA-256 del run. I file grezzi dei run conservano i byte
+registrati in artifacts/input_sha256.json.
+
+Nel test, qualitativa/preparazione contiene la scheda da compilare e le
+evidenze di supporto. qualitativa/definitiva contiene gli aggregati e i
+giudizi del test SFT, con la loro provenienza documentata in LEGGIMI.txt
+e verifica.json.

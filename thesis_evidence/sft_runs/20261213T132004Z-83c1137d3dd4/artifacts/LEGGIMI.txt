@@ -1,0 +1,24 @@
+Campagna 20261213T132004Z-83c1137d3dd4 · test · 250 risposte misurate
+Condizioni dichiarate: Replay degli input originali, Demo OpenTelemetry attiva, nessuna nuova iniezione di fault
+Durata complessiva: 1965.836 s (include avvio, warm-up e log; in caso di ripresa include la pausa). Le latenze in tabella sono per richiesta.
+Warm-up avviati: 0. Campioni GPU per fase: {}.
+
+Retrieval (E1–E4, E0 N/A). K conta le posizioni dei chunk: si mantengono le posizioni originali, un documento rilevante conta solo alla prima occorrenza. Recall = rilevanti unici recuperati / rilevanti attesi. Precision = rilevanti unici / K. Hit = almeno un rilevante. RR = inverso del primo rango rilevante entro K; MRR = media dei RR. nDCG binario sconta la posizione con log2(rango+1) e normalizza sul ranking ideale. Le aggregazioni sono medie per caso.
+Prestazioni: latenza in ms, deviazione standard campionaria e P95 interpolato. Cap token = output >= 3072, indicatore osservabile privo del motivo di terminazione. Solo i campioni GPU con fase measured entrano in gpu_summary.csv. Misurano l'intera GPU. Le configurazioni senza campioni non compaiono nel grafico GPU. Il runner attuale campiona GPU nel pilota e nel collaudo; il test può non avere tali dati.
+Controlli formali: presenza di token FONTE_n, confronto con gli ID restituiti e quattro intestazioni riconoscibili a inizio riga. Varianti nelle intestazioni possono attivare il controllo. L'assenza di citazioni in E0 è attesa quando non ci sono fonti. L'appartenenza di un ID alle fonti non dimostra che supporti un'affermazione.
+Le colonne di giudizio in valutazione_sft.csv sono vuote. Importare CSV UTF-8 come testo nelle colonne del foglio Valutazioni di una copia della scheda originale. Usare valutazione_mappa.csv dopo l'annotazione; contiene la chiave di associazione. Rubrica originale: correttezza, pertinenza, completezza, azionabilità, chiarezza e qualità citazioni (0–3), esito causa radice, errore principale e note.
+Confrontare latenze con la campagna storica solo dopo aver verificato ambiente e condizioni operative; le differenze osservate non stimano un effetto causale.
+
+Mappa artefatti. I CSV in tabelle/ conservano i nomi storici quando equivalenti. retrieval_strata.csv, response_checks.csv, response_check_summary.csv, gpu_phases.csv e configuration_summary.csv sono aggiunte SFT. Le figure numerate corrispondono agli artefatti storici; figure_5_2 è una trace storica, figure_5_3 usa le risposte SFT, i due file sft_*.png sono nuovi. Il manifesto riprodotto è accompagnato dagli hash degli input grezzi. Il pacchetto non contiene giudizi qualitativi.
+
+figure_5_1_dataset.png · Distribuzione dello split analizzato per fault, domanda e complessità.
+figure_5_2_trace_example.png · Trace Payment storica, riutilizzata come esempio di input.
+figure_5_3_response_example.png · Estratti SFT di E0 ed E4 sulla stessa domanda.
+figure_6_1_retrieval_k.png · Recall, MRR e Hit Rate a K=1, 3 e 5 per E1–E4.
+figure_6_2_query_type.png · Recall@5 per tipo di domanda e configurazione RAG.
+figure_6_4_latency.png · Latenze medie di generazione, retrieval e reranking.
+figure_6_5_tokens.png · Token medi di input e output per richiesta.
+figure_6_7_retrieval_latency.png · Associazione descrittiva tra Recall@5 e latenza media.
+figure_6_8_retrieval_errors.png · Copertura parziale e assenza di documenti rilevanti a K=5.
+sft_latency_distribution.png · Distribuzione della latenza totale per richiesta E0–E4.
+sft_response_checks.png · Conteggi dei controlli formali, senza punteggi semantici.

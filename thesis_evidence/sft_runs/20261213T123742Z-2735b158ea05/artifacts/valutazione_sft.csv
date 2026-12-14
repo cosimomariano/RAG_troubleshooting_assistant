@@ -1,0 +1,660 @@
+evaluation_id,question,incident_context,expected_root_cause,expected_answer,relevant_documents,risposta_generata,fonti_recuperate,passaggi_citati,correttezza,pertinenza,completezza,azionabilita,chiarezza,qualita_citazioni,esito_causa_radice,errore_principale,note,stato
+SFT-0001,Perché la chiamata a Payment fallisce quando paymentUnreachable è attivo?,"Cart HTTP 200; checkout HTTP 500. Nessuno span server Payment correlato nella traccia. checkout / oteldemo.CheckoutService/PlaceOrder: ERROR, 4006.9 ms; checkout / oteldemo.PaymentService/Charge: ERROR, 0.0 ms",Indirizzo non valido usato da Checkout per contattare Payment.,"La richiesta non raggiunge Payment. Verificare il valore del flag, la connettività e la presenza della telemetria server; disattivare il flag e ripetere il checkout.",runbooks/payment-unreachable.md | errors/error-catalog.md,"Causa probabile:
+Il flag fa sì che Checkout non raggiunga Payment. La chiamata non arriva al servizio e non genera lo span server.
+
+Evidenze:
+- Il runbook differenziale indica che la mancanza dello span server e l'errore di connessione richiamano il runbook specifico [FONTE_1].
+- Il runbook specifico richiede di verificare il flag e la chiamata a Payment [FONTE_4].
+
+Verifiche consigliate:
+- Aprire la traccia e controllare lo span client verso Payment.
+- Verificare il valore del flag e il ripristino della chiamata.
+
+Fonti consultate:
+[FONTE_1], [FONTE_4]",FONTE_1: runbooks/payment-failure.md | FONTE_2: runbooks/payment-unreachable.md | FONTE_3: services/payment-service.md | FONTE_4: runbooks/payment-unreachable.md | FONTE_5: runbooks/payment-failure.md,FONTE_1 | FONTE_4,,,,,,,,,,
+SFT-0002,"Con productCatalogFailure attivo, perché GetProduct fallisce per OLJCESPC7Z?","GET prodotto target: 500; GET prodotto di controllo: 200. product-catalog / oteldemo.ProductCatalogService/GetProduct: ERROR, 1.2 ms",Fallimento controllato di GetProduct per il prodotto OLJCESPC7Z.,Il comportamento selettivo è coerente con productCatalogFailure e non dimostra un guasto generale di PostgreSQL. Confrontare altri prodotti e ripetere GetProduct dopo aver disattivato il flag.,runbooks/product-catalog-failure.md | errors/error-catalog.md,"Causa probabile:
+Il catalogo non riesce a recuperare il prodotto. Il controllo non fallisce, quindi il problema è specifico.
+
+Evidenze:
+Il catalogo restituisce 500 per OLJCESPC7Z. Il controllo restituisce 200. Il catalogo è l'unico servizio coinvolto.
+
+Verifiche consigliate:
+- Verificare il catalogo.
+- Verificare il controllo.
+
+Fonti consultate:",,,,,,,,,,,,
+SFT-0003,Che effetto produce productCatalogLockContention sulle richieste GetProduct?,"Finestra controllata N=12, concorrenza=4: baseline mediana 9.6 ms, p95 24.8 ms; fault mediana 6708.4 ms, p95 15003.2 ms; recovery mediana 8.8 ms, p95 21.3 ms. Span GetProduct lento 6678.6 ms.",Contesa controllata sui lock del database usato da Product Catalog.,"Le evidenze sono coerenti con contesa sui lock PostgreSQL. Confrontare finestre e operazioni multiple, conservare le metriche di latenza e non confondere il caso con productCatalogFailure.",runbooks/product-catalog-lock-contention.md | errors/error-catalog.md,"Causa probabile:
+Il lock sulla catalogazione rallenta le richieste GetProduct.
+
+Evidenze:
+La finestra mostra un rallentamento di GetProduct durante il fault. Il span GetProduct è lento 6678.6 ms [CONTESTO].
+
+Verifiche consigliate:
+- Confrontare il baseline con il fault per GetProduct.
+- Verificare se il lock è il primo span lento.
+
+Fonti consultate:
+[CONTESTO]",,,,,,,,,,,,
+SFT-0004,"Nel checkout lo span client verso Payment è in errore, ma nella stessa traccia non compare uno span server Payment: quale verifica è prioritaria?","Cart HTTP 200; checkout HTTP 500. Nessuno span server Payment correlato nella traccia. checkout / oteldemo.CheckoutService/PlaceOrder: ERROR, 4006.9 ms; checkout / oteldemo.PaymentService/Charge: ERROR, 0.0 ms",Indirizzo non valido usato da Checkout per contattare Payment.,"La richiesta non raggiunge Payment. Verificare il valore del flag, la connettività e la presenza della telemetria server; disattivare il flag e ripetere il checkout.",runbooks/payment-unreachable.md | errors/error-catalog.md,"Causa probabile:
+Lo span client verso Payment è in errore, ma il server Payment non risponde. Il checkout non può procedere.
+
+Evidenze:
+Lo span client verso Payment è in errore [TRACCIA]. Il server Payment non risponde [TRACCIA].
+
+Verifiche consigliate:
+- Verificare che il server Payment sia raggiungibile.
+- Verificare che il server Payment sia in esecuzione.
+
+Fonti consultate:
+[TRACCIA]",,,,,,,,,,,,
+SFT-0005,"Con cartFailure al 100%, perché EmptyCart non completa il checkout?","Cart HTTP 200; checkout HTTP 504. checkout / oteldemo.CartService/EmptyCart: ERROR, 115197.8 ms; cart / POST /oteldemo.CartService/EmptyCart: ERROR, 115191.2 ms",Fallimento controllato dell'operazione CartService.EmptyCart.,"Il guasto è selettivo su EmptyCart ed è coerente con cartFailure. Verificare trace e log Cart, escludere Valkey e ripetere la prova con il flag disattivato.",runbooks/cart-failure.md | errors/error-catalog.md,"Causa probabile:
+Il guasto è attribuibile allo scenario controllato dal flag cartFailure.
+
+Evidenze:
+- Il runbook indica che EmptyCart è l'operazione fallita [FONTE_1].
+- Il flag è limitato a EmptyCart e attivo al 100% [FONTE_3].
+- Il runbook e il percorso di diagnosi confermano che il guasto è controllato [FONTE_1, FONTE_4].
+
+Verifiche consigliate:
+- Correlare la chiamata con la traccia del Checkout [FONTE_1, FONTE_4].
+- Confrontare latenza ed errori con una finestra sana [FONTE_4].
+
+Fonti consultate:
+[FONTE_1], [FONTE_3], [FONTE_4]",FONTE_1: runbooks/cart-failure.md | FONTE_2: runbooks/cart-failure.md | FONTE_3: runbooks/cart-failure.md | FONTE_4: services/cart-service.md | FONTE_5: services/cart-service.md,FONTE_1 | FONTE_3 | FONTE_4,,,,,,,,,,
+SFT-0006,"Con cartFailure al 100%, perché EmptyCart non completa il checkout?","Cart HTTP 200; checkout HTTP 504. checkout / oteldemo.CartService/EmptyCart: ERROR, 115197.8 ms; cart / POST /oteldemo.CartService/EmptyCart: ERROR, 115191.2 ms",Fallimento controllato dell'operazione CartService.EmptyCart.,"Il guasto è selettivo su EmptyCart ed è coerente con cartFailure. Verificare trace e log Cart, escludere Valkey e ripetere la prova con il flag disattivato.",runbooks/cart-failure.md | errors/error-catalog.md,"Causa probabile:
+Il checkout fallisce perché EmptyCart non completa il suo ciclo di vita.
+
+Evidenze:
+Il log mostra un timeout di EmptyCart durante il checkout [FONTE_1].
+
+Verifiche consigliate:
+- Verificare se EmptyCart è stato completato prima del timeout.
+- Confrontare il tempo di EmptyCart con il timeout del checkout.
+
+Fonti consultate:
+[FONTE_1] Log del checkout.",,FONTE_1,,,,,,,,,,
+SFT-0007,La richiesta raggiunge Payment e lo span server Charge è in errore; il checkout restituisce 422: come distinguere questo caso da un servizio irraggiungibile?,"Cart HTTP 200; checkout HTTP 422. Codice risposta: PAYMENT_FAILED. checkout / oteldemo.CheckoutService/PlaceOrder: ERROR, 15.1 ms; checkout / oteldemo.PaymentService/Charge: ERROR, 6.5 ms",Errore controllato di PaymentService.Charge introdotto dal feature flag paymentFailure.,"Payment è raggiungibile e il fallimento è coerente con paymentFailure. Verificare il flag e la percentuale configurata, quindi confrontare richieste riuscite e fallite.",runbooks/payment-failure.md | errors/error-catalog.md,"Causa probabile:
+Il checkout fallisce dopo aver raggiunto Payment e ricevuto un errore controllato.
+
+Evidenze:
+- Il codice risposta è PAYMENT_FAILED [FONTE_1].
+- Payment risponde con un errore [FONTE_3].
+- Il runbook Payment indica di continuare con il checkout [FONTE_4].
+
+Verifiche consigliate:
+- Confrontare il codice di stato e la durata con il catalogo degli errori [FONTE_1].
+- Verificare se il flag paymentFailure è attivo [FONTE_5].
+
+Fonti consultate:
+[FONTE_1], [FONTE_3], [FONTE_4], [FONTE_5]",FONTE_1: errors/error-catalog.md | FONTE_2: services/frontend-service.md | FONTE_3: errors/error-catalog.md | FONTE_4: runbooks/payment-failure.md | FONTE_5: services/payment-service.md,FONTE_1 | FONTE_3 | FONTE_4 | FONTE_5,,,,,,,,,,
+SFT-0008,"Con paymentFailure al 100%, perché Charge termina con PAYMENT_FAILED?","Cart HTTP 200; checkout HTTP 422. Codice risposta: PAYMENT_FAILED. checkout / oteldemo.CheckoutService/PlaceOrder: ERROR, 15.1 ms; checkout / oteldemo.PaymentService/Charge: ERROR, 6.5 ms; payment / oteldemo.PaymentService/Charge: ERROR, 4.3 ms; payment / charge: ERROR, 3.2 ms",Errore controllato di PaymentService.Charge introdotto dal feature flag paymentFailure.,"Payment è raggiungibile e il fallimento è coerente con paymentFailure. Verificare il flag e la percentuale configurata, quindi confrontare richieste riuscite e fallite.",runbooks/payment-failure.md | errors/error-catalog.md,"Causa probabile:
+Il codice di risposta PAYMENT_FAILED è coerente con il messaggio di errore Charge.
+
+Evidenze:
+Il log mostra il codice PAYMENT_FAILED per Charge [CONTESTO].
+
+Verifiche consigliate:
+- Verificare se il codice PAYMENT_FAILED è stato generato dal servizio Payment.
+- Confrontare il codice di risposta con la documentazione del servizio.
+
+Fonti consultate:
+[CONTESTO]",,,,,,,,,,,,
+SFT-0009,"Con productCatalogFailure attivo, perché GetProduct fallisce per OLJCESPC7Z?","GET prodotto target: 500; GET prodotto di controllo: 200. product-catalog / oteldemo.ProductCatalogService/GetProduct: ERROR, 1.2 ms",Fallimento controllato di GetProduct per il prodotto OLJCESPC7Z.,Il comportamento selettivo è coerente con productCatalogFailure e non dimostra un guasto generale di PostgreSQL. Confrontare altri prodotti e ripetere GetProduct dopo aver disattivato il flag.,runbooks/product-catalog-failure.md | errors/error-catalog.md,"Causa probabile:
+Il flag productCatalogFailure introduce un errore selettivo per il prodotto OLJCESPC7Z.
+
+Evidenze:
+- Il runbook descrive il guasto selettivo [FONTE_1].
+- Il contratto API specifica il flag e l'identificativo [FONTE_2].
+- L'errore è previsto per OLJCESPC7Z [FONTE_3].
+- Il servizio conferma il comportamento [FONTE_4].
+
+Verifiche consigliate:
+- Verificare che il flag sia attivo nel trace.
+- Confrontare il comportamento con un prodotto diverso.
+
+Fonti consultate:
+[FONTE_1], [FONTE_2], [FONTE_3], [FONTE_4]",FONTE_1: runbooks/product-catalog-failure.md | FONTE_2: api/selected-service-contracts.md | FONTE_3: errors/error-catalog.md | FONTE_4: services/product-catalog-service.md | FONTE_5: runbooks/product-catalog-lock-contention.md,FONTE_1 | FONTE_2 | FONTE_3 | FONTE_4,,,,,,,,,,
+SFT-0010,"Con paymentFailure al 100%, perché Charge termina con PAYMENT_FAILED?","Cart HTTP 200; checkout HTTP 422. Codice risposta: PAYMENT_FAILED. checkout / oteldemo.CheckoutService/PlaceOrder: ERROR, 15.1 ms; checkout / oteldemo.PaymentService/Charge: ERROR, 6.5 ms; payment / oteldemo.PaymentService/Charge: ERROR, 4.3 ms; payment / charge: ERROR, 3.2 ms",Errore controllato di PaymentService.Charge introdotto dal feature flag paymentFailure.,"Payment è raggiungibile e il fallimento è coerente con paymentFailure. Verificare il flag e la percentuale configurata, quindi confrontare richieste riuscite e fallite.",runbooks/payment-failure.md | errors/error-catalog.md,"Causa probabile:
+Il flag paymentFailure introduce errori controllati in Charge.
+
+Evidenze:
+- Il flag paymentFailure agisce sull'esecuzione di Charge [FONTE_2].
+- Il runbook descrive un effetto intermittente [FONTE_5].
+
+Verifiche consigliate:
+- Confrontare il valore del flag durante l'incidente con il valore atteso.
+- Correlare il trace_id con i log dei due servizi [FONTE_3].
+
+Fonti consultate:
+[FONTE_2], [FONTE_3], [FONTE_5]",FONTE_1: services/payment-service.md | FONTE_2: api/selected-service-contracts.md | FONTE_3: architecture/telemetry-flow.md | FONTE_4: runbooks/payment-failure.md | FONTE_5: runbooks/payment-failure.md,FONTE_2 | FONTE_3 | FONTE_5,,,,,,,,,,
+SFT-0011,Perché la chiamata a Payment fallisce quando paymentUnreachable è attivo?,"Cart HTTP 200; checkout HTTP 500. Nessuno span server Payment correlato nella traccia. checkout / oteldemo.CheckoutService/PlaceOrder: ERROR, 4006.9 ms; checkout / oteldemo.PaymentService/Charge: ERROR, 0.0 ms",Indirizzo non valido usato da Checkout per contattare Payment.,"La richiesta non raggiunge Payment. Verificare il valore del flag, la connettività e la presenza della telemetria server; disattivare il flag e ripetere il checkout.",runbooks/payment-unreachable.md | errors/error-catalog.md,"Causa probabile:
+Il flag paymentUnreachable rende Checkout incapace di raggiungere Payment. La chiamata non arriva al servizio Payment, quindi non c'è lo span server Payment.
+
+Evidenze:
+- Il flag paymentUnreachable fa sì che Checkout utilizzi un indirizzo non valido per raggiungere Payment [FONTE_1].
+- Se manca lo span server Payment e Checkout riporta un errore di connessione, usare il runbook paymentUnreachable [FONTE_4].
+
+Verifiche consigliate:
+- Verificare che il flag paymentUnreachable sia attivo.
+- Controllare che Checkout non riesca a raggiungere Payment.
+
+Fonti consultate:
+[FONTE_1], [FONTE_4]",FONTE_1: services/payment-service.md | FONTE_2: runbooks/payment-failure.md | FONTE_3: errors/error-catalog.md | FONTE_4: runbooks/payment-failure.md | FONTE_5: services/payment-service.md,FONTE_1 | FONTE_4,,,,,,,,,,
+SFT-0012,"GetProduct è in errore per un articolo, mentre un prodotto di controllo risponde 200: quali evidenze servono per escludere un guasto generale del catalogo?","GET prodotto target: 500; GET prodotto di controllo: 200. product-catalog / oteldemo.ProductCatalogService/GetProduct: ERROR, 1.2 ms",Fallimento controllato di GetProduct per il prodotto OLJCESPC7Z.,Il comportamento selettivo è coerente con productCatalogFailure e non dimostra un guasto generale di PostgreSQL. Confrontare altri prodotti e ripetere GetProduct dopo aver disattivato il flag.,runbooks/product-catalog-failure.md | errors/error-catalog.md,"Causa probabile:
+Il guasto è selettivo per il prodotto OLJCESPC7Z.
+
+Evidenze:
+- Il contratto definisce un errore selettivo per quel prodotto [FONTE_1].
+- Il runbook conferma che altre operazioni possono restare disponibili [FONTE_2].
+
+Verifiche consigliate:
+- Confrontare il trace del prodotto fallito con quello di controllo.
+- Verificare il valore di productCatalogFailure e i log correlati [FONTE_3].
+
+Fonti consultate:
+[FONTE_1], [FONTE_2], [FONTE_3]",FONTE_1: api/selected-service-contracts.md | FONTE_2: runbooks/product-catalog-failure.md | FONTE_3: runbooks/product-catalog-failure.md | FONTE_4: errors/error-catalog.md | FONTE_5: runbooks/product-catalog-lock-contention.md,FONTE_1 | FONTE_2 | FONTE_3,,,,,,,,,,
+SFT-0013,"Con productCatalogFailure attivo, perché GetProduct fallisce per OLJCESPC7Z?","GET prodotto target: 500; GET prodotto di controllo: 200. product-catalog / oteldemo.ProductCatalogService/GetProduct: ERROR, 1.2 ms",Fallimento controllato di GetProduct per il prodotto OLJCESPC7Z.,Il comportamento selettivo è coerente con productCatalogFailure e non dimostra un guasto generale di PostgreSQL. Confrontare altri prodotti e ripetere GetProduct dopo aver disattivato il flag.,runbooks/product-catalog-failure.md | errors/error-catalog.md,"Causa probabile:
+Il flag productCatalogFailure introduce un fallimento selettivo per il prodotto OLJCESPC7Z.
+
+Evidenze:
+Il documento di contratto specifica che il flag introduce un errore per OLJCESPC7Z [FONTE_2]. Il runbook conferma che il guasto è selettivo [FONTE_3]. Il catalogo degli errori descrive l'effetto previsto [FONTE_1].
+
+Verifiche consigliate:
+- Confrontare il comportamento di altri prodotti e operazioni.
+- Verificare che il flag sia attivo nel contesto dell'incidente.
+
+Fonti consultate:
+[FONTE_1], [FONTE_2], [FONTE_3], [FONTE_4], [FONTE_5]",FONTE_1: errors/error-catalog.md | FONTE_2: api/selected-service-contracts.md | FONTE_3: runbooks/product-catalog-failure.md | FONTE_4: errors/error-catalog.md | FONTE_5: services/product-catalog-service.md,FONTE_1 | FONTE_2 | FONTE_3 | FONTE_4 | FONTE_5,,,,,,,,,,
+SFT-0014,Durante richieste concorrenti la latenza del catalogo aumenta e torna al riferimento dopo il ripristino: come distinguere contesa transitoria da un singolo prodotto guasto?,"Finestra controllata N=12, concorrenza=4: baseline mediana 9.6 ms, p95 24.8 ms; fault mediana 6708.4 ms, p95 15003.2 ms; recovery mediana 8.8 ms, p95 21.3 ms. Span GetProduct lento 6678.6 ms.",Contesa controllata sui lock del database usato da Product Catalog.,"Le evidenze sono coerenti con contesa sui lock PostgreSQL. Confrontare finestre e operazioni multiple, conservare le metriche di latenza e non confondere il caso con productCatalogFailure.",runbooks/product-catalog-lock-contention.md | errors/error-catalog.md,"Causa probabile:
+La latenza elevata durante la finestra controllata e il ritorno al riferimento dopo il ripristino sono coerenti con una contesa transitoria. Il span lento di GetProduct è un sintomo, non una causa certa.
+
+Evidenze:
+- La mediana e il p95 tornano al baseline dopo il ripristino [CONTESTO].
+- Il catalogo è una finestra controllata, non un singolo prodotto [CONTESTO].
+
+Verifiche consigliate:
+- Confrontare il catalogo con altre finestre controllate.
+- Verificare se il problema si ripete in altre finestre.
+
+Fonti consultate:
+[CONTESTO]",,,,,,,,,,,,
+SFT-0015,"Con productCatalogFailure attivo, perché GetProduct fallisce per OLJCESPC7Z?","GET prodotto target: 500; GET prodotto di controllo: 200. product-catalog / oteldemo.ProductCatalogService/GetProduct: ERROR, 1.2 ms",Fallimento controllato di GetProduct per il prodotto OLJCESPC7Z.,Il comportamento selettivo è coerente con productCatalogFailure e non dimostra un guasto generale di PostgreSQL. Confrontare altri prodotti e ripetere GetProduct dopo aver disattivato il flag.,runbooks/product-catalog-failure.md | errors/error-catalog.md,"Causa probabile:
+Il flag `productCatalogFailure` introduce un errore selettivo per il prodotto OLJCESPC7Z.
+
+Evidenze:
+- Il flag è descritto come selettivo per GetProduct con identificativo OLJCESPC7Z [FONTE_1].
+- Il runbook conferma che il guasto è selettivo per quel prodotto [FONTE_3].
+- L'API specifica che il flag fallisce GetProduct per OLJCESPC7Z [FONTE_4].
+
+Verifiche consigliate:
+- Verificare che il flag sia attivo e che il prodotto richiesto sia OLJCESPC7Z.
+- Controllare che il guasto sia selettivo e non coinvolga altri prodotti.
+
+Fonti consultate:
+[FONTE_1], [FONTE_3], [FONTE_4]",FONTE_1: services/product-catalog-service.md | FONTE_2: runbooks/product-catalog-lock-contention.md | FONTE_3: runbooks/product-catalog-failure.md | FONTE_4: api/selected-service-contracts.md | FONTE_5: errors/error-catalog.md,FONTE_1 | FONTE_3 | FONTE_4,,,,,,,,,,
+SFT-0016,Durante richieste concorrenti la latenza del catalogo aumenta e torna al riferimento dopo il ripristino: come distinguere contesa transitoria da un singolo prodotto guasto?,"Finestra controllata N=12, concorrenza=4: baseline mediana 9.6 ms, p95 24.8 ms; fault mediana 6708.4 ms, p95 15003.2 ms; recovery mediana 8.8 ms, p95 21.3 ms. Span GetProduct lento 6678.6 ms.",Contesa controllata sui lock del database usato da Product Catalog.,"Le evidenze sono coerenti con contesa sui lock PostgreSQL. Confrontare finestre e operazioni multiple, conservare le metriche di latenza e non confondere il caso con productCatalogFailure.",runbooks/product-catalog-lock-contention.md | errors/error-catalog.md,"Causa probabile:
+La contesa sui lock del database è il sintomo principale atteso. Il guasto selettivo richiede evidenze aggiuntive.
+
+Evidenze:
+- Il runbook indica che la contesa si manifesta come latenza [FONTE_2].
+- La procedura richiede di confrontare durata e span [FONTE_4].
+- Il catalogo è il servizio interessato [FONTE_1].
+
+Verifiche consigliate:
+- Confrontare durata e span del catalogo e del database.
+- Verificare se la degradazione interessa tutte le operazioni.
+
+Fonti consultate:
+[FONTE_1], [FONTE_2], [FONTE_4]",FONTE_1: errors/error-catalog.md | FONTE_2: runbooks/product-catalog-lock-contention.md | FONTE_3: runbooks/product-catalog-lock-contention.md | FONTE_4: runbooks/product-catalog-lock-contention.md | FONTE_5: runbooks/product-catalog-lock-contention.md,FONTE_1 | FONTE_2 | FONTE_4,,,,,,,,,,
+SFT-0017,"Con cartFailure al 100%, perché EmptyCart non completa il checkout?","Cart HTTP 200; checkout HTTP 504. checkout / oteldemo.CartService/EmptyCart: ERROR, 115197.8 ms; cart / POST /oteldemo.CartService/EmptyCart: ERROR, 115191.2 ms",Fallimento controllato dell'operazione CartService.EmptyCart.,"Il guasto è selettivo su EmptyCart ed è coerente con cartFailure. Verificare trace e log Cart, escludere Valkey e ripetere la prova con il flag disattivato.",runbooks/cart-failure.md | errors/error-catalog.md,"Causa probabile:
+Il flag `cartFailure` è attivo e il guasto è localizzato a `EmptyCart`.
+
+Evidenze:
+- Il runbook indica che il flag controlla solo `EmptyCart` [FONTE_5].
+- La traccia mostra il fallimento di `EmptyCart` durante il checkout [FONTE_1].
+
+Verifiche consigliate:
+- Correlare lo span di `EmptyCart` con la traccia di Checkout.
+- Verificare il valore del flag e il suo impatto sul servizio.
+
+Fonti consultate:
+[FONTE_1], [FONTE_5]",FONTE_1: runbooks/cart-failure.md | FONTE_2: services/cart-service.md | FONTE_3: runbooks/cart-failure.md | FONTE_4: runbooks/cart-failure.md | FONTE_5: runbooks/cart-failure.md,FONTE_1 | FONTE_5,,,,,,,,,,
+SFT-0018,"GetProduct è in errore per un articolo, mentre un prodotto di controllo risponde 200: quali evidenze servono per escludere un guasto generale del catalogo?","GET prodotto target: 500; GET prodotto di controllo: 200. product-catalog / oteldemo.ProductCatalogService/GetProduct: ERROR, 1.2 ms",Fallimento controllato di GetProduct per il prodotto OLJCESPC7Z.,Il comportamento selettivo è coerente con productCatalogFailure e non dimostra un guasto generale di PostgreSQL. Confrontare altri prodotti e ripetere GetProduct dopo aver disattivato il flag.,runbooks/product-catalog-failure.md | errors/error-catalog.md,"Causa probabile:
+Il guasto è selettivo per l'identificativo OLJCESPC7Z.
+
+Evidenze:
+- Il contratto specifica che il flag productCatalogFailure introduce un errore per OLJCESPC7Z [FONTE_1].
+- Il runbook conferma che il guasto è selettivo [FONTE_2].
+- L'errore è previsto per OLJCESPC7Z [FONTE_3].
+
+Verifiche consigliate:
+- Confrontare il comportamento di altre operazioni e di altri prodotti.
+
+Fonti consultate:
+[FONTE_1], [FONTE_2], [FONTE_3]",FONTE_1: api/selected-service-contracts.md | FONTE_2: runbooks/product-catalog-failure.md | FONTE_3: errors/error-catalog.md | FONTE_4: api/selected-service-contracts.md | FONTE_5: errors/error-catalog.md,FONTE_1 | FONTE_2 | FONTE_3,,,,,,,,,,
+SFT-0019,"Con cartFailure al 100%, perché EmptyCart non completa il checkout?","Cart HTTP 200; checkout HTTP 504. checkout / oteldemo.CartService/EmptyCart: ERROR, 115197.8 ms; cart / POST /oteldemo.CartService/EmptyCart: ERROR, 115191.2 ms",Fallimento controllato dell'operazione CartService.EmptyCart.,"Il guasto è selettivo su EmptyCart ed è coerente con cartFailure. Verificare trace e log Cart, escludere Valkey e ripetere la prova con il flag disattivato.",runbooks/cart-failure.md | errors/error-catalog.md,"Causa probabile:
+Il checkout fallisce perché EmptyCart restituisce un errore controllato.
+
+Evidenze:
+- Il flag introduce errori su EmptyCart [FONTE_1, FONTE_4].
+- L'errore è previsto e correlato al flag [FONTE_2, FONTE_5].
+
+Verifiche consigliate:
+- Confrontare la traccia del checkout con una finestra sana [FONTE_3].
+
+Fonti consultate:
+[FONTE_1], [FONTE_2], [FONTE_3], [FONTE_4], [FONTE_5]",FONTE_1: services/cart-service.md | FONTE_2: runbooks/cart-failure.md | FONTE_3: services/cart-service.md | FONTE_4: api/selected-service-contracts.md | FONTE_5: errors/error-catalog.md,FONTE_1 | FONTE_2 | FONTE_3 | FONTE_4 | FONTE_5,,,,,,,,,,
+SFT-0020,"Con cartFailure al 100%, perché EmptyCart non completa il checkout?","Cart HTTP 200; checkout HTTP 504. checkout / oteldemo.CartService/EmptyCart: ERROR, 115197.8 ms; cart / POST /oteldemo.CartService/EmptyCart: ERROR, 115191.2 ms",Fallimento controllato dell'operazione CartService.EmptyCart.,"Il guasto è selettivo su EmptyCart ed è coerente con cartFailure. Verificare trace e log Cart, escludere Valkey e ripetere la prova con il flag disattivato.",runbooks/cart-failure.md | errors/error-catalog.md,"Causa probabile:
+Il flag cartFailure blocca EmptyCart durante il checkout.
+
+Evidenze:
+- Il runbook richiede di verificare il valore del flag [FONTE_2].
+- Il percorso di diagnosi include il confronto con una finestra sana [FONTE_3].
+
+Verifiche consigliate:
+- Disattivare il flag e ripetere il checkout [FONTE_2].
+
+Fonti consultate:
+[FONTE_2], [FONTE_3]",FONTE_1: runbooks/cart-failure.md | FONTE_2: runbooks/cart-failure.md | FONTE_3: services/cart-service.md | FONTE_4: architecture/telemetry-flow.md | FONTE_5: errors/error-catalog.md,FONTE_2 | FONTE_3,,,,,,,,,,
+SFT-0021,"Con paymentFailure al 100%, perché Charge termina con PAYMENT_FAILED?","Cart HTTP 200; checkout HTTP 422. Codice risposta: PAYMENT_FAILED. checkout / oteldemo.CheckoutService/PlaceOrder: ERROR, 15.1 ms; checkout / oteldemo.PaymentService/Charge: ERROR, 6.5 ms; payment / oteldemo.PaymentService/Charge: ERROR, 4.3 ms; payment / charge: ERROR, 3.2 ms",Errore controllato di PaymentService.Charge introdotto dal feature flag paymentFailure.,"Payment è raggiungibile e il fallimento è coerente con paymentFailure. Verificare il flag e la percentuale configurata, quindi confrontare richieste riuscite e fallite.",runbooks/payment-failure.md | errors/error-catalog.md,"Causa probabile:
+Il flag paymentFailure al 100% genera un fallimento controllato su Charge.
+
+Evidenze:
+- Il flag paymentFailure agisce sull'esecuzione di Charge [FONTE_4].
+- Il documento descrive il comportamento al 100% [FONTE_5].
+
+Verifiche consigliate:
+- Confrontare il valore del flag con il risultato di Charge.
+- Verificare che il log di Payment contenga il messaggio di fallimento controllato.
+
+Fonti consultate:
+[FONTE_4], [FONTE_5]",FONTE_1: architecture/telemetry-flow.md | FONTE_2: runbooks/payment-failure.md | FONTE_3: errors/error-catalog.md | FONTE_4: api/selected-service-contracts.md | FONTE_5: services/payment-service.md,FONTE_4 | FONTE_5,,,,,,,,,,
+SFT-0022,"Nel checkout lo span client verso Payment è in errore, ma nella stessa traccia non compare uno span server Payment: quale verifica è prioritaria?","Cart HTTP 200; checkout HTTP 500. Nessuno span server Payment correlato nella traccia. checkout / oteldemo.CheckoutService/PlaceOrder: ERROR, 4006.9 ms; checkout / oteldemo.PaymentService/Charge: ERROR, 0.0 ms",Indirizzo non valido usato da Checkout per contattare Payment.,"La richiesta non raggiunge Payment. Verificare il valore del flag, la connettività e la presenza della telemetria server; disattivare il flag e ripetere il checkout.",runbooks/payment-unreachable.md | errors/error-catalog.md,"Causa probabile:
+Il checkout ha inviato una chiamata a Payment, ma il servizio non ha ricevuto la richiesta o ha rifiutato la connessione.
+
+Evidenze:
+- Lo span client verso Payment è in errore [FONTE_1].
+- Non compare uno span server Payment nella stessa traccia [FONTE_1].
+
+Verifiche consigliate:
+- Aprire la traccia di Checkout e individuare lo span client verso Payment [FONTE_2].
+- Verificare il codice di stato e la durata dello span [FONTE_2].
+- Controllare il valore del flag paymentUnreachable [FONTE_3].
+
+Fonti consultate:
+[FONTE_1], [FONTE_2], [FONTE_3]",FONTE_1: errors/error-catalog.md | FONTE_2: runbooks/payment-unreachable.md | FONTE_3: runbooks/payment-unreachable.md | FONTE_4: services/checkout-service.md | FONTE_5: runbooks/payment-failure.md,FONTE_1 | FONTE_2 | FONTE_3,,,,,,,,,,
+SFT-0023,"AddItem ha restituito 200, ma il checkout è terminato con 504 e lo span EmptyCart è in errore: quali controlli collegano sintomo e dipendenza?","Cart HTTP 200; checkout HTTP 504. checkout / oteldemo.CartService/EmptyCart: ERROR, 115197.8 ms; cart / POST /oteldemo.CartService/EmptyCart: ERROR, 115191.2 ms",Fallimento controllato dell'operazione CartService.EmptyCart.,"Il guasto è selettivo su EmptyCart ed è coerente con cartFailure. Verificare trace e log Cart, escludere Valkey e ripetere la prova con il flag disattivato.",runbooks/cart-failure.md | errors/error-catalog.md,"Causa probabile:
+Il checkout fallisce dopo l'invocazione di EmptyCart. Il runbook indica di seguire la traccia dal checkout allo span di cart.
+
+Evidenze:
+- Lo span EmptyCart è in errore [FONTE_1].
+- Il runbook collega il checkout allo span di cart [FONTE_1].
+- Il catalogo degli errori richiede la traccia del checkout [FONTE_3].
+
+Verifiche consigliate:
+- Correlare lo span di cart con la traccia del checkout.
+- Verificare il valore del flag cartFailure.
+
+Fonti consultate:
+[FONTE_1], [FONTE_3]",FONTE_1: runbooks/cart-failure.md | FONTE_2: services/cart-service.md | FONTE_3: errors/error-catalog.md | FONTE_4: runbooks/cart-failure.md | FONTE_5: runbooks/cart-failure.md,FONTE_1 | FONTE_3,,,,,,,,,,
+SFT-0024,"Con paymentFailure al 100%, perché Charge termina con PAYMENT_FAILED?","Cart HTTP 200; checkout HTTP 422. Codice risposta: PAYMENT_FAILED. checkout / oteldemo.CheckoutService/PlaceOrder: ERROR, 15.1 ms; checkout / oteldemo.PaymentService/Charge: ERROR, 6.5 ms; payment / oteldemo.PaymentService/Charge: ERROR, 4.3 ms; payment / charge: ERROR, 3.2 ms",Errore controllato di PaymentService.Charge introdotto dal feature flag paymentFailure.,"Payment è raggiungibile e il fallimento è coerente con paymentFailure. Verificare il flag e la percentuale configurata, quindi confrontare richieste riuscite e fallite.",runbooks/payment-failure.md | errors/error-catalog.md,"Causa probabile:
+Il codice risposta PAYMENT_FAILED è coerente con il comportamento atteso per paymentFailure.
+
+Evidenze:
+- Il runbook descrive un fallimento controllato [FONTE_2].
+- Il catalogo degli errori prevede lo stesso risultato [FONTE_5].
+- Il servizio Payment restituisce l'errore dopo aver elaborato la richiesta [FONTE_3].
+
+Verifiche consigliate:
+- Verificare che il flag sia attivo e che il codice sia coerente con il contratto [FONTE_4].
+
+Fonti consultate:
+[FONTE_2], [FONTE_3], [FONTE_4], [FONTE_5]",FONTE_1: services/payment-service.md | FONTE_2: runbooks/payment-failure.md | FONTE_3: services/payment-service.md | FONTE_4: api/selected-service-contracts.md | FONTE_5: errors/error-catalog.md,FONTE_2 | FONTE_3 | FONTE_4 | FONTE_5,,,,,,,,,,
+SFT-0025,"Con productCatalogFailure attivo, perché GetProduct fallisce per OLJCESPC7Z?","GET prodotto target: 500; GET prodotto di controllo: 200. product-catalog / oteldemo.ProductCatalogService/GetProduct: ERROR, 1.2 ms",Fallimento controllato di GetProduct per il prodotto OLJCESPC7Z.,Il comportamento selettivo è coerente con productCatalogFailure e non dimostra un guasto generale di PostgreSQL. Confrontare altri prodotti e ripetere GetProduct dopo aver disattivato il flag.,runbooks/product-catalog-failure.md | errors/error-catalog.md,"Causa probabile:
+Il flag productCatalogFailure introduce un errore selettivo per il prodotto OLJCESPC7Z.
+
+Evidenze:
+- Il runbook descrive il fallimento selettivo per OLJCESPC7Z [FONTE_2].
+- Il contratto API specifica che il flag introduce l'errore per OLJCESPC7Z [FONTE_3].
+- Il documento del servizio conferma che il flag è selettivo e non si sovrappone alla contesa [FONTE_4].
+
+Verifiche consigliate:
+- Confrontare il comportamento di altri prodotti e operazioni.
+- Verificare che il flag sia attivo nel contesto dell'operazione.
+
+Fonti consultate:
+[FONTE_2], [FONTE_3], [FONTE_4]",FONTE_1: errors/error-catalog.md | FONTE_2: runbooks/product-catalog-failure.md | FONTE_3: api/selected-service-contracts.md | FONTE_4: services/product-catalog-service.md | FONTE_5: errors/error-catalog.md,FONTE_2 | FONTE_3 | FONTE_4,,,,,,,,,,
+SFT-0026,Che effetto produce productCatalogLockContention sulle richieste GetProduct?,"Finestra controllata N=12, concorrenza=4: baseline mediana 9.6 ms, p95 24.8 ms; fault mediana 6708.4 ms, p95 15003.2 ms; recovery mediana 8.8 ms, p95 21.3 ms. Span GetProduct lento 6678.6 ms.",Contesa controllata sui lock del database usato da Product Catalog.,"Le evidenze sono coerenti con contesa sui lock PostgreSQL. Confrontare finestre e operazioni multiple, conservare le metriche di latenza e non confondere il caso con productCatalogFailure.",runbooks/product-catalog-lock-contention.md | errors/error-catalog.md,"Causa probabile:
+Il flag simula contesa sui lock del database e degrada la latenza di GetProduct e di altre operazioni.
+
+Evidenze:
+- Il runbook descrive la contesa come degradazione di latenza e concorrenza [FONTE_1].
+- Lo scenario è selettivo per il prodotto OLJCESPC7Z solo se il flag è productCatalogFailure [FONTE_2].
+- La procedura richiede di confrontare span Product Catalog e database [FONTE_3].
+
+Verifiche consigliate:
+- Confrontare durata degli span Product Catalog e degli span database [FONTE_4].
+- Verificare se la degradazione interessa GetProduct e altre operazioni [FONTE_3].
+
+Fonti consultate:
+[FONTE_1], [FONTE_2], [FONTE_3], [FONTE_4]",FONTE_1: runbooks/product-catalog-lock-contention.md | FONTE_2: services/product-catalog-service.md | FONTE_3: runbooks/product-catalog-lock-contention.md | FONTE_4: runbooks/product-catalog-lock-contention.md | FONTE_5: errors/error-catalog.md,FONTE_1 | FONTE_2 | FONTE_3 | FONTE_4,,,,,,,,,,
+SFT-0027,Perché la chiamata a Payment fallisce quando paymentUnreachable è attivo?,"Cart HTTP 200; checkout HTTP 500. Nessuno span server Payment correlato nella traccia. checkout / oteldemo.CheckoutService/PlaceOrder: ERROR, 4006.9 ms; checkout / oteldemo.PaymentService/Charge: ERROR, 0.0 ms",Indirizzo non valido usato da Checkout per contattare Payment.,"La richiesta non raggiunge Payment. Verificare il valore del flag, la connettività e la presenza della telemetria server; disattivare il flag e ripetere il checkout.",runbooks/payment-unreachable.md | errors/error-catalog.md,"Causa probabile:
+Il checkout fallisce perché il flag paymentUnreachable è attivo e blocca la chiamata a Payment.
+
+Evidenze:
+- Il runbook richiede di verificare il valore del flag [FONTE_2].
+- Il catalogo degli errori chiede di controllare il flag e la chiamata a Payment [FONTE_3, FONTE_4].
+- Il runbook differenziale indica che il flag è una spiegazione possibile [FONTE_5].
+
+Verifiche consigliate:
+- Aprire la traccia e controllare il valore del flag.
+- Disattivare il flag e ripetere il checkout.
+
+Fonti consultate:
+[FONTE_2], [FONTE_3], [FONTE_4], [FONTE_5]",FONTE_1: runbooks/payment-unreachable.md | FONTE_2: runbooks/payment-unreachable.md | FONTE_3: errors/error-catalog.md | FONTE_4: errors/error-catalog.md | FONTE_5: runbooks/payment-failure.md,FONTE_2 | FONTE_3 | FONTE_4 | FONTE_5,,,,,,,,,,
+SFT-0028,Durante richieste concorrenti la latenza del catalogo aumenta e torna al riferimento dopo il ripristino: come distinguere contesa transitoria da un singolo prodotto guasto?,"Finestra controllata N=12, concorrenza=4: baseline mediana 9.6 ms, p95 24.8 ms; fault mediana 6708.4 ms, p95 15003.2 ms; recovery mediana 8.8 ms, p95 21.3 ms. Span GetProduct lento 6678.6 ms.",Contesa controllata sui lock del database usato da Product Catalog.,"Le evidenze sono coerenti con contesa sui lock PostgreSQL. Confrontare finestre e operazioni multiple, conservare le metriche di latenza e non confondere il caso con productCatalogFailure.",runbooks/product-catalog-lock-contention.md | errors/error-catalog.md,"Causa probabile:
+La contesa sui lock del database è la causa più probabile. Il flag è attivo durante il fault e il recupero è coerente con la procedura.
+
+Evidenze:
+- Il runbook descrive la contesa come degradazione di latenza [FONTE_1].
+- La procedura richiede il confronto tra span Product Catalog e database [FONTE_2].
+- Il flag simula contesa sui lock e non un fallimento selettivo [FONTE_4].
+
+Verifiche consigliate:
+- Confrontare durata degli span Product Catalog e degli span database.
+- Verificare se la degradazione interessa più operazioni.
+
+Fonti consultate:
+[FONTE_1], [FONTE_2], [FONTE_4]",FONTE_1: runbooks/product-catalog-lock-contention.md | FONTE_2: runbooks/product-catalog-lock-contention.md | FONTE_3: errors/error-catalog.md | FONTE_4: services/product-catalog-service.md | FONTE_5: errors/error-catalog.md,FONTE_1 | FONTE_2 | FONTE_4,,,,,,,,,,
+SFT-0029,"GetProduct è in errore per un articolo, mentre un prodotto di controllo risponde 200: quali evidenze servono per escludere un guasto generale del catalogo?","GET prodotto target: 500; GET prodotto di controllo: 200. product-catalog / oteldemo.ProductCatalogService/GetProduct: ERROR, 1.2 ms",Fallimento controllato di GetProduct per il prodotto OLJCESPC7Z.,Il comportamento selettivo è coerente con productCatalogFailure e non dimostra un guasto generale di PostgreSQL. Confrontare altri prodotti e ripetere GetProduct dopo aver disattivato il flag.,runbooks/product-catalog-failure.md | errors/error-catalog.md,"Causa probabile:
+Il guasto è selettivo e non dimostra un guasto generale del catalogo.
+
+Evidenze:
+- Il flag introduce un errore per un identificativo specifico [FONTE_1].
+- Il confronto con un prodotto di controllo conferma la selettività [FONTE_4].
+
+Verifiche consigliate:
+- Confrontare più operazioni e più identificativi di prodotto [FONTE_4].
+- Verificare che il guasto non sia generalizzato [FONTE_5].
+
+Fonti consultate:
+[FONTE_1], [FONTE_4], [FONTE_5]",FONTE_1: api/selected-service-contracts.md | FONTE_2: services/product-catalog-service.md | FONTE_3: runbooks/checkout-failure-triage.md | FONTE_4: errors/error-catalog.md | FONTE_5: errors/error-catalog.md,FONTE_1 | FONTE_4 | FONTE_5,,,,,,,,,,
+SFT-0030,"AddItem ha restituito 200, ma il checkout è terminato con 504 e lo span EmptyCart è in errore: quali controlli collegano sintomo e dipendenza?","Cart HTTP 200; checkout HTTP 504. checkout / oteldemo.CartService/EmptyCart: ERROR, 115197.8 ms; cart / POST /oteldemo.CartService/EmptyCart: ERROR, 115191.2 ms",Fallimento controllato dell'operazione CartService.EmptyCart.,"Il guasto è selettivo su EmptyCart ed è coerente con cartFailure. Verificare trace e log Cart, escludere Valkey e ripetere la prova con il flag disattivato.",runbooks/cart-failure.md | errors/error-catalog.md,"Causa probabile:
+Il checkout ha fallito dopo l'invocazione di EmptyCart. La traccia e i log di Cart sono necessari per correlare il guasto.
+
+Evidenze:
+- Il checkout ha restituito 504 e EmptyCart è in errore [FONTE_1].
+- La procedura richiede di seguire la traccia e i log di Cart [FONTE_3].
+- Il catalogo degli errori indica di cercare lo span e i log di Cart [FONTE_2].
+
+Verifiche consigliate:
+- Aprire la traccia del checkout e seguire lo span di EmptyCart.
+- Cercare i log di Cart con lo stesso trace_id.
+- Confrontare il valore del flag cartFailure con una finestra sana.
+
+Fonti consultate:
+[FONTE_1], [FONTE_2], [FONTE_3]",FONTE_1: runbooks/cart-failure.md | FONTE_2: errors/error-catalog.md | FONTE_3: runbooks/cart-failure.md | FONTE_4: services/cart-service.md | FONTE_5: services/frontend-service.md,FONTE_1 | FONTE_2 | FONTE_3,,,,,,,,,,
+SFT-0031,Che effetto produce productCatalogLockContention sulle richieste GetProduct?,"Finestra controllata N=12, concorrenza=4: baseline mediana 9.6 ms, p95 24.8 ms; fault mediana 6708.4 ms, p95 15003.2 ms; recovery mediana 8.8 ms, p95 21.3 ms. Span GetProduct lento 6678.6 ms.",Contesa controllata sui lock del database usato da Product Catalog.,"Le evidenze sono coerenti con contesa sui lock PostgreSQL. Confrontare finestre e operazioni multiple, conservare le metriche di latenza e non confondere il caso con productCatalogFailure.",runbooks/product-catalog-lock-contention.md | errors/error-catalog.md,"Causa probabile:
+Il flag simula contesa sui lock del database. L'effetto atteso è una degradazione delle operazioni concorrenti, da verificare sulle evidenze runtime.
+
+Evidenze:
+- Il flag simula contesa sui lock del database [FONTE_1].
+- La release 3.1.0 aggiunge il comportamento controllato [FONTE_2].
+- Il sintomo principale atteso è una degradazione delle operazioni concorrenti [FONTE_1].
+
+Verifiche consigliate:
+- Confrontare la latenza e la concorrenza con il baseline.
+- Verificare gli span di accesso a PostgreSQL.
+
+Fonti consultate:
+[FONTE_1], [FONTE_2]",FONTE_1: runbooks/product-catalog-lock-contention.md | FONTE_2: errors/error-catalog.md | FONTE_3: runbooks/product-catalog-failure.md | FONTE_4: errors/error-catalog.md | FONTE_5: services/product-catalog-service.md,FONTE_1 | FONTE_2,,,,,,,,,,
+SFT-0032,"Con paymentFailure al 100%, perché Charge termina con PAYMENT_FAILED?","Cart HTTP 200; checkout HTTP 422. Codice risposta: PAYMENT_FAILED. checkout / oteldemo.CheckoutService/PlaceOrder: ERROR, 15.1 ms; checkout / oteldemo.PaymentService/Charge: ERROR, 6.5 ms; payment / oteldemo.PaymentService/Charge: ERROR, 4.3 ms; payment / charge: ERROR, 3.2 ms",Errore controllato di PaymentService.Charge introdotto dal feature flag paymentFailure.,"Payment è raggiungibile e il fallimento è coerente con paymentFailure. Verificare il flag e la percentuale configurata, quindi confrontare richieste riuscite e fallite.",runbooks/payment-failure.md | errors/error-catalog.md,"Causa probabile:
+Il servizio Payment ha elaborato la richiesta e restituito un fallimento controllato.
+
+Evidenze:
+- Il codice risposta è PAYMENT_FAILED [FONTE_1].
+- La telemetria Payment mostra l'esecuzione di Charge [FONTE_2].
+- Il feature flag paymentFailure agisce sull'esecuzione di Charge [FONTE_4].
+
+Verifiche consigliate:
+- Confrontare il comportamento con paymentFailure disattivato.
+- Verificare che il codice restituito sia coerente con il contratto [FONTE_3].
+
+Fonti consultate:
+[FONTE_1], [FONTE_2], [FONTE_3], [FONTE_4]",FONTE_1: services/payment-service.md | FONTE_2: services/payment-service.md | FONTE_3: api/selected-service-contracts.md | FONTE_4: api/selected-service-contracts.md | FONTE_5: services/payment-service.md,FONTE_1 | FONTE_2 | FONTE_3 | FONTE_4,,,,,,,,,,
+SFT-0033,Durante richieste concorrenti la latenza del catalogo aumenta e torna al riferimento dopo il ripristino: come distinguere contesa transitoria da un singolo prodotto guasto?,"Finestra controllata N=12, concorrenza=4: baseline mediana 9.6 ms, p95 24.8 ms; fault mediana 6708.4 ms, p95 15003.2 ms; recovery mediana 8.8 ms, p95 21.3 ms. Span GetProduct lento 6678.6 ms.",Contesa controllata sui lock del database usato da Product Catalog.,"Le evidenze sono coerenti con contesa sui lock PostgreSQL. Confrontare finestre e operazioni multiple, conservare le metriche di latenza e non confondere il caso con productCatalogFailure.",runbooks/product-catalog-lock-contention.md | errors/error-catalog.md,"Causa probabile:
+La procedura richiede di confrontare più operazioni e di verificare gli span di accesso al database. Il rallentamento è compatibile con la contesa sui lock.
+
+Evidenze:
+- La procedura richiede di confrontare più operazioni e di verificare gli span di accesso al database [FONTE_1].
+- Il flag simula contesa sui lock del database [FONTE_3].
+- La contesa non equivale al fallimento selettivo di un prodotto [FONTE_4].
+
+Verifiche consigliate:
+- Confrontare la latenza di `ListProducts`, `GetProduct` e `SearchProducts` durante lo scenario.
+- Verificare gli span di accesso a PostgreSQL nella finestra controllata.
+
+Fonti consultate:
+[FONTE_1], [FONTE_3], [FONTE_4]",FONTE_1: runbooks/product-catalog-lock-contention.md | FONTE_2: runbooks/product-catalog-lock-contention.md | FONTE_3: services/product-catalog-service.md | FONTE_4: errors/error-catalog.md | FONTE_5: runbooks/product-catalog-lock-contention.md,FONTE_1 | FONTE_3 | FONTE_4,,,,,,,,,,
+SFT-0034,"GetProduct è in errore per un articolo, mentre un prodotto di controllo risponde 200: quali evidenze servono per escludere un guasto generale del catalogo?","GET prodotto target: 500; GET prodotto di controllo: 200. product-catalog / oteldemo.ProductCatalogService/GetProduct: ERROR, 1.2 ms",Fallimento controllato di GetProduct per il prodotto OLJCESPC7Z.,Il comportamento selettivo è coerente con productCatalogFailure e non dimostra un guasto generale di PostgreSQL. Confrontare altri prodotti e ripetere GetProduct dopo aver disattivato il flag.,runbooks/product-catalog-failure.md | errors/error-catalog.md,"Causa probabile:
+Il guasto è selettivo. Il prodotto di controllo risponde correttamente, mentre il prodotto target fallisce. Il runbook conferma che il guasto è selettivo [FONTE_3].
+
+Evidenze:
+- Il prodotto di controllo risponde 200 [contesto].
+- Il prodotto target restituisce 500 [contesto].
+- Il runbook descrive un guasto selettivo [FONTE_3].
+
+Verifiche consigliate:
+- Correlare la richiesta fallita con il flag [FONTE_1].
+- Verificare il valore di `productCatalogFailure` [FONTE_5].
+
+Fonti consultate:
+[FONTE_1], [FONTE_3], [FONTE_5]",FONTE_1: api/selected-service-contracts.md | FONTE_2: services/product-catalog-service.md | FONTE_3: runbooks/product-catalog-failure.md | FONTE_4: runbooks/checkout-failure-triage.md | FONTE_5: runbooks/product-catalog-failure.md,FONTE_1 | FONTE_3 | FONTE_5,,,,,,,,,,
+SFT-0035,La richiesta raggiunge Payment e lo span server Charge è in errore; il checkout restituisce 422: come distinguere questo caso da un servizio irraggiungibile?,"Cart HTTP 200; checkout HTTP 422. Codice risposta: PAYMENT_FAILED. checkout / oteldemo.CheckoutService/PlaceOrder: ERROR, 15.1 ms; checkout / oteldemo.PaymentService/Charge: ERROR, 6.5 ms",Errore controllato di PaymentService.Charge introdotto dal feature flag paymentFailure.,"Payment è raggiungibile e il fallimento è coerente con paymentFailure. Verificare il flag e la percentuale configurata, quindi confrontare richieste riuscite e fallite.",runbooks/payment-failure.md | errors/error-catalog.md,"Causa probabile:
+Il servizio Payment è raggiungibile e ha fallito la fase di addebito.
+
+Evidenze:
+- Lo span server Charge è presente e fallito [FONTE_1].
+- Il codice di errore è PaymentFailed [FONTE_3].
+
+Verifiche consigliate:
+- Confrontare il comportamento con il flag disattivato.
+- Verificare che il log di Checkout riporti l'errore di addebito.
+
+Fonti consultate:
+[FONTE_1], [FONTE_3]",FONTE_1: runbooks/payment-unreachable.md | FONTE_2: services/payment-service.md | FONTE_3: errors/error-catalog.md | FONTE_4: runbooks/payment-failure.md | FONTE_5: errors/error-catalog.md,FONTE_1 | FONTE_3,,,,,,,,,,
+SFT-0036,"AddItem ha restituito 200, ma il checkout è terminato con 504 e lo span EmptyCart è in errore: quali controlli collegano sintomo e dipendenza?","Cart HTTP 200; checkout HTTP 504. checkout / oteldemo.CartService/EmptyCart: ERROR, 115197.8 ms; cart / POST /oteldemo.CartService/EmptyCart: ERROR, 115191.2 ms",Fallimento controllato dell'operazione CartService.EmptyCart.,"Il guasto è selettivo su EmptyCart ed è coerente con cartFailure. Verificare trace e log Cart, escludere Valkey e ripetere la prova con il flag disattivato.",runbooks/cart-failure.md | errors/error-catalog.md,"Causa probabile:
+Il checkout ha restituito 504 e lo span EmptyCart è in errore. Il checkout dipende da EmptyCart. Il checkout ha restituito 504. Il checkout ha dipeso da EmptyCart. EmptyCart è in errore. AddItem ha restituito 200. AddItem non è dipendenza del checkout.
+
+Evidenze:
+Lo span EmptyCart è in errore [CONTESTO]. Il checkout ha restituito 504 [CONTESTO]. Il checkout dipende da EmptyCart [CONTESTO]. AddItem ha restituito 200 [CONTESTO].
+
+Verifiche consigliate:
+- Verificare se il checkout ha dipeso da EmptyCart.
+- Verificare se EmptyCart è dipendenza del checkout.
+
+Fonti consultate:
+[CONTESTO]",,,,,,,,,,,,
+SFT-0037,"Nel checkout lo span client verso Payment è in errore, ma nella stessa traccia non compare uno span server Payment: quale verifica è prioritaria?","Cart HTTP 200; checkout HTTP 500. Nessuno span server Payment correlato nella traccia. checkout / oteldemo.CheckoutService/PlaceOrder: ERROR, 4006.9 ms; checkout / oteldemo.PaymentService/Charge: ERROR, 0.0 ms",Indirizzo non valido usato da Checkout per contattare Payment.,"La richiesta non raggiunge Payment. Verificare il valore del flag, la connettività e la presenza della telemetria server; disattivare il flag e ripetere il checkout.",runbooks/payment-unreachable.md | errors/error-catalog.md,"Causa probabile:
+Il checkout ha fallito prima di ricevere una risposta da Payment.
+
+Evidenze:
+- Lo span client verso Payment è in errore [FONTE_1].
+- Non compare uno span server Payment nella stessa traccia [FONTE_1].
+
+Verifiche consigliate:
+- Aprire la traccia di Checkout e individuare il primo span con stato di errore [FONTE_3].
+- Verificare se il checkout ha tentato di chiamare Payment [FONTE_5].
+
+Fonti consultate:
+[FONTE_1], [FONTE_3], [FONTE_5]",FONTE_1: errors/error-catalog.md | FONTE_2: runbooks/payment-unreachable.md | FONTE_3: services/checkout-service.md | FONTE_4: runbooks/payment-failure.md | FONTE_5: runbooks/checkout-failure-triage.md,FONTE_1 | FONTE_3 | FONTE_5,,,,,,,,,,
+SFT-0038,"AddItem ha restituito 200, ma il checkout è terminato con 504 e lo span EmptyCart è in errore: quali controlli collegano sintomo e dipendenza?","Cart HTTP 200; checkout HTTP 504. checkout / oteldemo.CartService/EmptyCart: ERROR, 115197.8 ms; cart / POST /oteldemo.CartService/EmptyCart: ERROR, 115191.2 ms",Fallimento controllato dell'operazione CartService.EmptyCart.,"Il guasto è selettivo su EmptyCart ed è coerente con cartFailure. Verificare trace e log Cart, escludere Valkey e ripetere la prova con il flag disattivato.",runbooks/cart-failure.md | errors/error-catalog.md,"Causa probabile:
+Il checkout ha fallito dopo l'invocazione di EmptyCart. La traccia e i log di Cart sono necessari per collegare il sintomo alla dipendenza.
+
+Evidenze:
+- Il checkout ha restituito 504 e EmptyCart è in errore [FONTE_1].
+- La traccia e i log di Cart servono per collegare sintomo e dipendenza [FONTE_2].
+
+Verifiche consigliate:
+- Aprire la traccia del checkout e seguire lo span di EmptyCart.
+- Cercare i log di Cart con lo stesso trace_id.
+
+Fonti consultate:
+[FONTE_1], [FONTE_2]",FONTE_1: runbooks/cart-failure.md | FONTE_2: errors/error-catalog.md | FONTE_3: services/frontend-service.md | FONTE_4: runbooks/payment-failure.md | FONTE_5: runbooks/cart-failure.md,FONTE_1 | FONTE_2,,,,,,,,,,
+SFT-0039,"Nel checkout lo span client verso Payment è in errore, ma nella stessa traccia non compare uno span server Payment: quale verifica è prioritaria?","Cart HTTP 200; checkout HTTP 500. Nessuno span server Payment correlato nella traccia. checkout / oteldemo.CheckoutService/PlaceOrder: ERROR, 4006.9 ms; checkout / oteldemo.PaymentService/Charge: ERROR, 0.0 ms",Indirizzo non valido usato da Checkout per contattare Payment.,"La richiesta non raggiunge Payment. Verificare il valore del flag, la connettività e la presenza della telemetria server; disattivare il flag e ripetere il checkout.",runbooks/payment-unreachable.md | errors/error-catalog.md,"Causa probabile:
+Il checkout ha inviato una richiesta a Payment, ma il servizio non ha ricevuto lo span correlato.
+
+Evidenze:
+- Lo span client Checkout verso Payment riporta un errore [FONTE_2].
+- Nella stessa traccia non compare lo span server Payment [FONTE_1].
+
+Verifiche consigliate:
+- Aprire la traccia di Checkout e controllare il valore del flag [FONTE_3].
+- Verificare se il checkout ha ricevuto una risposta da Payment [FONTE_4].
+
+Fonti consultate:
+[FONTE_1], [FONTE_2], [FONTE_3], [FONTE_4]",FONTE_1: runbooks/payment-unreachable.md | FONTE_2: errors/error-catalog.md | FONTE_3: runbooks/payment-unreachable.md | FONTE_4: runbooks/payment-failure.md | FONTE_5: services/frontend-service.md,FONTE_1 | FONTE_2 | FONTE_3 | FONTE_4,,,,,,,,,,
+SFT-0040,"AddItem ha restituito 200, ma il checkout è terminato con 504 e lo span EmptyCart è in errore: quali controlli collegano sintomo e dipendenza?","Cart HTTP 200; checkout HTTP 504. checkout / oteldemo.CartService/EmptyCart: ERROR, 115197.8 ms; cart / POST /oteldemo.CartService/EmptyCart: ERROR, 115191.2 ms",Fallimento controllato dell'operazione CartService.EmptyCart.,"Il guasto è selettivo su EmptyCart ed è coerente con cartFailure. Verificare trace e log Cart, escludere Valkey e ripetere la prova con il flag disattivato.",runbooks/cart-failure.md | errors/error-catalog.md,"Causa probabile:
+Il checkout ha fallito dopo l'invocazione di EmptyCart. Il sintomo è compatibile con un errore di Cart.
+
+Evidenze:
+- Il checkout ha restituito 504 e la traccia mostra EmptyCart in errore [FONTE_1].
+- Il runbook suggerisce di seguire la dipendenza quando EmptyCart riesce ma il checkout fallisce [FONTE_2].
+- Il catalogo degli errori richiede di confrontare la traccia del checkout con lo span di EmptyCart [FONTE_3].
+
+Verifiche consigliate:
+- Correlare lo span di EmptyCart con la traccia del checkout.
+- Verificare se il checkout ha continuato dopo l'errore di Cart.
+
+Fonti consultate:
+[FONTE_1], [FONTE_2], [FONTE_3]",FONTE_1: runbooks/cart-failure.md | FONTE_2: runbooks/cart-failure.md | FONTE_3: errors/error-catalog.md | FONTE_4: services/cart-service.md | FONTE_5: runbooks/checkout-failure-triage.md,FONTE_1 | FONTE_2 | FONTE_3,,,,,,,,,,
+SFT-0041,"Nel checkout lo span client verso Payment è in errore, ma nella stessa traccia non compare uno span server Payment: quale verifica è prioritaria?","Cart HTTP 200; checkout HTTP 500. Nessuno span server Payment correlato nella traccia. checkout / oteldemo.CheckoutService/PlaceOrder: ERROR, 4006.9 ms; checkout / oteldemo.PaymentService/Charge: ERROR, 0.0 ms",Indirizzo non valido usato da Checkout per contattare Payment.,"La richiesta non raggiunge Payment. Verificare il valore del flag, la connettività e la presenza della telemetria server; disattivare il flag e ripetere il checkout.",runbooks/payment-unreachable.md | errors/error-catalog.md,"Causa probabile:
+Lo span client verso Payment è fallito senza che il server Payment ricevesse la richiesta. Il checkout ha ignorato il tentativo di pagamento.
+
+Evidenze:
+- Lo span client verso Payment è in errore [FONTE_1].
+- Non compare uno span server Payment nella stessa traccia [FONTE_1].
+
+Verifiche consigliate:
+- Esaminare il codice di stato e gli eventi dello span client [FONTE_3].
+- Verificare il valore del feature flag paymentUnreachable [FONTE_3].
+
+Fonti consultate:
+[FONTE_1], [FONTE_3]",FONTE_1: errors/error-catalog.md | FONTE_2: runbooks/payment-unreachable.md | FONTE_3: runbooks/payment-unreachable.md | FONTE_4: errors/error-catalog.md | FONTE_5: runbooks/checkout-failure-triage.md,FONTE_1 | FONTE_3,,,,,,,,,,
+SFT-0042,Che effetto produce productCatalogLockContention sulle richieste GetProduct?,"Finestra controllata N=12, concorrenza=4: baseline mediana 9.6 ms, p95 24.8 ms; fault mediana 6708.4 ms, p95 15003.2 ms; recovery mediana 8.8 ms, p95 21.3 ms. Span GetProduct lento 6678.6 ms.",Contesa controllata sui lock del database usato da Product Catalog.,"Le evidenze sono coerenti con contesa sui lock PostgreSQL. Confrontare finestre e operazioni multiple, conservare le metriche di latenza e non confondere il caso con productCatalogFailure.",runbooks/product-catalog-lock-contention.md | errors/error-catalog.md,"Causa probabile:
+Il flag simula contesa sui lock del database e si manifesta come latenza elevata su GetProduct.
+
+Evidenze:
+- Lo scenario è selettivo per GetProduct [FONTE_2].
+- La contesa riguarda l'accesso a PostgreSQL [FONTE_1].
+
+Verifiche consigliate:
+- Confrontare gli span di GetProduct e degli accessi al database [FONTE_4].
+- Verificare che la degradazione sia limitata a GetProduct [FONTE_3].
+
+Fonti consultate:
+[FONTE_1], [FONTE_2], [FONTE_4]",FONTE_1: runbooks/product-catalog-lock-contention.md | FONTE_2: services/product-catalog-service.md | FONTE_3: errors/error-catalog.md | FONTE_4: runbooks/product-catalog-lock-contention.md | FONTE_5: services/product-catalog-service.md,FONTE_1 | FONTE_2 | FONTE_3 | FONTE_4,,,,,,,,,,
+SFT-0043,Durante richieste concorrenti la latenza del catalogo aumenta e torna al riferimento dopo il ripristino: come distinguere contesa transitoria da un singolo prodotto guasto?,"Finestra controllata N=12, concorrenza=4: baseline mediana 9.6 ms, p95 24.8 ms; fault mediana 6708.4 ms, p95 15003.2 ms; recovery mediana 8.8 ms, p95 21.3 ms. Span GetProduct lento 6678.6 ms.",Contesa controllata sui lock del database usato da Product Catalog.,"Le evidenze sono coerenti con contesa sui lock PostgreSQL. Confrontare finestre e operazioni multiple, conservare le metriche di latenza e non confondere il caso con productCatalogFailure.",runbooks/product-catalog-lock-contention.md | errors/error-catalog.md,"Causa probabile:
+La contesa sui lock del database è più probabile della degradazione selettiva di un singolo prodotto.
+
+Evidenze:
+- Lo span GetProduct lento è coerente con la contesa [FONTE_1].
+- Il runbook richiede di confrontare durata e concorrenza [FONTE_2].
+- Il flag simula contesa, non fallimenti selettivi [FONTE_5].
+
+Verifiche consigliate:
+- Confrontare durata e concorrenza di più operazioni [FONTE_3].
+- Verificare span database e log senza assumere errori [FONTE_4].
+
+Fonti consultate:
+[FONTE_1], [FONTE_2], [FONTE_3], [FONTE_4], [FONTE_5]",FONTE_1: runbooks/product-catalog-lock-contention.md | FONTE_2: runbooks/product-catalog-lock-contention.md | FONTE_3: errors/error-catalog.md | FONTE_4: errors/error-catalog.md | FONTE_5: services/product-catalog-service.md,FONTE_1 | FONTE_2 | FONTE_3 | FONTE_4 | FONTE_5,,,,,,,,,,
+SFT-0044,La richiesta raggiunge Payment e lo span server Charge è in errore; il checkout restituisce 422: come distinguere questo caso da un servizio irraggiungibile?,"Cart HTTP 200; checkout HTTP 422. Codice risposta: PAYMENT_FAILED. checkout / oteldemo.CheckoutService/PlaceOrder: ERROR, 15.1 ms; checkout / oteldemo.PaymentService/Charge: ERROR, 6.5 ms",Errore controllato di PaymentService.Charge introdotto dal feature flag paymentFailure.,"Payment è raggiungibile e il fallimento è coerente con paymentFailure. Verificare il flag e la percentuale configurata, quindi confrontare richieste riuscite e fallite.",runbooks/payment-failure.md | errors/error-catalog.md,"Causa probabile:
+Il checkout restituisce 422 perché Payment ha rifiutato la transazione. Il problema è distinguibile da un servizio irraggiungibile perché lo span Charge è in errore e il checkout ha ricevuto una risposta.
+
+Evidenze:
+Lo span Charge è in errore e il checkout ha ricevuto una risposta [CONTESTO].
+
+Verifiche consigliate:
+- Verificare che il checkout abbia ricevuto una risposta da Payment.
+- Confrontare il comportamento con un servizio irraggiungibile.
+
+Fonti consultate:
+[CONTESTO]",,,,,,,,,,,,
+SFT-0045,La richiesta raggiunge Payment e lo span server Charge è in errore; il checkout restituisce 422: come distinguere questo caso da un servizio irraggiungibile?,"Cart HTTP 200; checkout HTTP 422. Codice risposta: PAYMENT_FAILED. checkout / oteldemo.CheckoutService/PlaceOrder: ERROR, 15.1 ms; checkout / oteldemo.PaymentService/Charge: ERROR, 6.5 ms",Errore controllato di PaymentService.Charge introdotto dal feature flag paymentFailure.,"Payment è raggiungibile e il fallimento è coerente con paymentFailure. Verificare il flag e la percentuale configurata, quindi confrontare richieste riuscite e fallite.",runbooks/payment-failure.md | errors/error-catalog.md,"Causa probabile:
+Il caso descritto è un errore applicativo nel servizio Payment, non un problema di connettività.
+
+Evidenze:
+- Lo span server Payment è presente e fallisce [FONTE_1, FONTE_2, FONTE_3].
+- Il codice risposta è PAYMENT_FAILED, non un errore di connessione [FONTE_2].
+
+Verifiche consigliate:
+- Confrontare il comportamento con il runbook Payment [FONTE_2].
+- Verificare che il flag non sia una spiegazione sufficiente [FONTE_2].
+
+Fonti consultate:
+[FONTE_1], [FONTE_2], [FONTE_3]",FONTE_1: errors/error-catalog.md | FONTE_2: runbooks/payment-failure.md | FONTE_3: services/payment-service.md | FONTE_4: runbooks/payment-unreachable.md | FONTE_5: errors/error-catalog.md,FONTE_1 | FONTE_2 | FONTE_3,,,,,,,,,,
+SFT-0046,La richiesta raggiunge Payment e lo span server Charge è in errore; il checkout restituisce 422: come distinguere questo caso da un servizio irraggiungibile?,"Cart HTTP 200; checkout HTTP 422. Codice risposta: PAYMENT_FAILED. checkout / oteldemo.CheckoutService/PlaceOrder: ERROR, 15.1 ms; checkout / oteldemo.PaymentService/Charge: ERROR, 6.5 ms",Errore controllato di PaymentService.Charge introdotto dal feature flag paymentFailure.,"Payment è raggiungibile e il fallimento è coerente con paymentFailure. Verificare il flag e la percentuale configurata, quindi confrontare richieste riuscite e fallite.",runbooks/payment-failure.md | errors/error-catalog.md,"Causa probabile:
+Il checkout restituisce 422 perché Payment ha restituito un errore controllato. Il caso irraggiungibile si distingue per l'assenza dello span server Payment.
+
+Evidenze:
+- Lo span server Charge è in errore [FONTE_1].
+- Payment è raggiungibile ma restituisce un fallimento controllato [FONTE_3].
+- Il checkout restituisce 422 per un errore di business [FONTE_2].
+
+Verifiche consigliate:
+- Confrontare la traccia con un caso irraggiungibile [FONTE_4].
+- Verificare che Payment abbia generato lo span server [FONTE_1].
+
+Fonti consultate:
+[FONTE_1], [FONTE_2], [FONTE_3], [FONTE_4]",FONTE_1: services/frontend-service.md | FONTE_2: errors/error-catalog.md | FONTE_3: services/payment-service.md | FONTE_4: services/payment-service.md | FONTE_5: errors/error-catalog.md,FONTE_1 | FONTE_2 | FONTE_3 | FONTE_4,,,,,,,,,,
+SFT-0047,"GetProduct è in errore per un articolo, mentre un prodotto di controllo risponde 200: quali evidenze servono per escludere un guasto generale del catalogo?","GET prodotto target: 500; GET prodotto di controllo: 200. product-catalog / oteldemo.ProductCatalogService/GetProduct: ERROR, 1.2 ms",Fallimento controllato di GetProduct per il prodotto OLJCESPC7Z.,Il comportamento selettivo è coerente con productCatalogFailure e non dimostra un guasto generale di PostgreSQL. Confrontare altri prodotti e ripetere GetProduct dopo aver disattivato il flag.,runbooks/product-catalog-failure.md | errors/error-catalog.md,"Causa probabile:
+Il guasto è limitato all'articolo target.
+
+Evidenze:
+Il controllo conferma che il servizio risponde correttamente.
+
+Verifiche consigliate:
+- Confrontare i log di GetProduct per i due casi.
+- Verificare se il prodotto target è stato aggiornato recentemente.
+
+Fonti consultate:
+Nessuna fonte documentale è stata recuperata.",,,,,,,,,,,,
+SFT-0048,Perché la chiamata a Payment fallisce quando paymentUnreachable è attivo?,"Cart HTTP 200; checkout HTTP 500. Nessuno span server Payment correlato nella traccia. checkout / oteldemo.CheckoutService/PlaceOrder: ERROR, 4006.9 ms; checkout / oteldemo.PaymentService/Charge: ERROR, 0.0 ms",Indirizzo non valido usato da Checkout per contattare Payment.,"La richiesta non raggiunge Payment. Verificare il valore del flag, la connettività e la presenza della telemetria server; disattivare il flag e ripetere il checkout.",runbooks/payment-unreachable.md | errors/error-catalog.md,"Causa probabile:
+Il flag paymentUnreachable impedisce la connessione al servizio Payment. La chiamata non arriva al server Payment e non genera telemetria.
+
+Evidenze:
+- Il runbook payment-failure descrive un effetto intermittente [FONTE_1].
+- paymentUnreachable usa un indirizzo non valido [FONTE_2].
+- La diagnosi differenziale richiede di verificare la presenza di telemetria Payment [FONTE_3].
+- paymentUnreachable e paymentFailure sono distinti: il primo si osserva come errore di connessione [FONTE_4].
+
+Verifiche consigliate:
+- Confrontare la traccia con il runbook paymentUnreachable.
+- Verificare che il flag sia attivo e che la chiamata non raggiunga Payment.
+
+Fonti consultate:
+[FONTE_1], [FONTE_2], [FONTE_3], [FONTE_4]",FONTE_1: runbooks/payment-failure.md | FONTE_2: services/payment-service.md | FONTE_3: runbooks/payment-failure.md | FONTE_4: services/payment-service.md | FONTE_5: services/payment-service.md,FONTE_1 | FONTE_2 | FONTE_3 | FONTE_4,,,,,,,,,,
+SFT-0049,Che effetto produce productCatalogLockContention sulle richieste GetProduct?,"Finestra controllata N=12, concorrenza=4: baseline mediana 9.6 ms, p95 24.8 ms; fault mediana 6708.4 ms, p95 15003.2 ms; recovery mediana 8.8 ms, p95 21.3 ms. Span GetProduct lento 6678.6 ms.",Contesa controllata sui lock del database usato da Product Catalog.,"Le evidenze sono coerenti con contesa sui lock PostgreSQL. Confrontare finestre e operazioni multiple, conservare le metriche di latenza e non confondere il caso con productCatalogFailure.",runbooks/product-catalog-lock-contention.md | errors/error-catalog.md,"Causa probabile:
+Il flag simula contesa sui lock del database e degrada la latenza di GetProduct.
+
+Evidenze:
+- Il flag è associato a un accesso lento a PostgreSQL [FONTE_3].
+- La latenza è selettiva per GetProduct e dipende dalla concorrenza [FONTE_1].
+
+Verifiche consigliate:
+- Confrontare la latenza di GetProduct con altri prodotti.
+- Verificare gli span di accesso a PostgreSQL.
+
+Fonti consultate:
+[FONTE_1], [FONTE_3]",FONTE_1: runbooks/product-catalog-lock-contention.md | FONTE_2: errors/error-catalog.md | FONTE_3: services/product-catalog-service.md | FONTE_4: services/product-catalog-service.md | FONTE_5: runbooks/product-catalog-failure.md,FONTE_1 | FONTE_3,,,,,,,,,,
+SFT-0050,Perché la chiamata a Payment fallisce quando paymentUnreachable è attivo?,"Cart HTTP 200; checkout HTTP 500. Nessuno span server Payment correlato nella traccia. checkout / oteldemo.CheckoutService/PlaceOrder: ERROR, 4006.9 ms; checkout / oteldemo.PaymentService/Charge: ERROR, 0.0 ms",Indirizzo non valido usato da Checkout per contattare Payment.,"La richiesta non raggiunge Payment. Verificare il valore del flag, la connettività e la presenza della telemetria server; disattivare il flag e ripetere il checkout.",runbooks/payment-unreachable.md | errors/error-catalog.md,"Causa probabile:
+Il servizio Payment non è raggiungibile. Il timeout di PlaceOrder è compatibile con una chiamata fallita.
+
+Evidenze:
+La traccia mostra PlaceOrder che attende Payment per 4006.9 ms. Il log di Payment è assente.
+
+Verifiche consigliate:
+- Verificare il log di Payment per il periodo.
+- Controllare il timeout di PlaceOrder.
+
+Fonti consultate:",,,,,,,,,,,,
