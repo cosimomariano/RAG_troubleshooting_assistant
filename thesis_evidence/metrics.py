@@ -241,9 +241,13 @@ def prepare_inputs(source: Path) -> None:
 def validate_inputs() -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
     manifest = read_json(INPUT / "manifest.json")
     for name, expected in manifest["input_sha256"].items():
-        actual = sha256(INPUT / name)
+        path = INPUT / name
+        actual = sha256(path)
         if actual != expected:
-            raise ValueError(f"Input modificato: {name}; atteso {expected}, rilevato {actual}")
+            # Un checkout Windows può convertire i fine riga dei file storici.
+            lf_hash = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+            if lf_hash.upper() != expected:
+                raise ValueError(f"Input modificato: {name}; atteso {expected}, rilevato {actual}")
     for name, expected in manifest["dataset_sha256_local"].items():
         actual = sha256(DATASET / name)
         if actual != expected:
@@ -366,7 +370,8 @@ def calculate_retrieval(
 
 
 def calculate_generation(
-    requests: list[dict[str, Any]], gpu_samples: list[dict[str, str]]
+    requests: list[dict[str, Any]], gpu_samples: list[dict[str, str]], *,
+    require_gpu: bool = True,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
     request_rows = []
     latency_rows = []
@@ -428,7 +433,9 @@ def calculate_generation(
             if row["configuration"] == configuration and row["phase"] == "measured"
         ]
         if not samples:
-            raise ValueError(f"Campioni GPU assenti per {configuration}")
+            if require_gpu:
+                raise ValueError(f"Campioni GPU assenti per {configuration}")
+            continue
         utilization = [float(row["gpu_util_percent"]) for row in samples]
         memory = [float(row["gpu_memory_mib"]) for row in samples]
         power = [float(row["gpu_power_w"]) for row in samples]
@@ -448,7 +455,7 @@ def print_table(title: str, rows: list[dict[str, Any]], columns: tuple[str, ...]
     print(f"\n{title} ({len(rows)} righe)")
     strings = [[str(row[column]) for column in columns] for row in rows]
     widths = [
-        max(len(column), *(len(row[index]) for row in strings))
+        max([len(column), *(len(row[index]) for row in strings)])
         for index, column in enumerate(columns)
     ]
     print(" | ".join(column.ljust(widths[index]) for index, column in enumerate(columns)))
@@ -528,6 +535,8 @@ def generate_figures(
     token_rows: list[dict[str, Any]],
     gpu_rows: list[dict[str, Any]],
     show: bool,
+    *,
+    sft_examples: dict[str, Any] | None = None,
 ) -> None:
     """Disegna le dieci figure dai casi, dalle misure e dalle tabelle ricalcolate."""
     try:
@@ -585,7 +594,8 @@ def generate_figures(
         for position, label in zip(positions, labels):
             ax.text(counts[label] + 0.4, position, str(counts[label]), va="center", fontsize=8)
         ax.set_xlim(0, max(counts.values()) * 1.3)
-    fig.suptitle("Distribuzione delle 60 domande per guasto e difficoltà", fontsize=12)
+    dataset_size = len(cases) if sft_examples is not None else 60
+    fig.suptitle(f"Distribuzione delle {dataset_size} domande per guasto e difficoltà", fontsize=12)
     save(fig, "figure_5_1_dataset.png")
 
     # Figura 5.2: tre span selezionati dalla cattura Payment.
@@ -620,7 +630,8 @@ def generate_figures(
     save(fig, "figure_5_2_trace_example.png", dpi=180)
 
     # Figura 5.3: confronto fra i primi estratti della stessa domanda.
-    examples = read_json(INPUT / "response_example.json")
+    examples = (sft_examples if sft_examples is not None
+                else read_json(INPUT / "response_example.json"))
     if examples["E0"]["case_id"] != examples["E4"]["case_id"]:
         raise ValueError("Le due risposte di esempio non appartengono alla stessa domanda")
     fig, axes = plt.subplots(2, 1, figsize=(8, 4.2))
@@ -657,13 +668,16 @@ def generate_figures(
                 marker="o", linewidth=1.8, label=configuration, color=COLORS[configuration],
             )
         ax.set_xticks(K_VALUES)
-        ax.set_xlabel("K (documenti restituiti)")
+        ax.set_xlabel("K (posizioni dei chunk)" if sft_examples is not None
+                      else "K (documenti restituiti)")
         ax.set_title(title)
         ax.set_ylim(0, 1.05)
         common(ax)
     axes[0].set_ylabel("Valore medio per caso")
     axes[-1].legend(loc="lower right", frameon=False, ncol=2)
-    fig.suptitle("Recupero documentale sulle dieci domande di sviluppo", fontsize=12)
+    scope = ("dieci domande di sviluppo" if sft_examples is None or len(cases) == 10
+             else f"{len(cases)} domande del test")
+    fig.suptitle(f"Recupero documentale sulle {scope}", fontsize=12)
     save(fig, "figure_6_1_retrieval_k.png")
 
     # Figura 6.2: recall per forma della domanda.
@@ -718,37 +732,43 @@ def generate_figures(
     axes[1].set_title("Recupero delle fonti")
     axes[1].legend(frameon=False)
     common(axes[1])
-    fig.suptitle("Latenza media per configurazione sulle dieci domande di sviluppo", fontsize=11)
+    fig.suptitle(f"Latenza media per configurazione sulle {scope}", fontsize=11)
     save(fig, "figure_6_4_latency.png")
 
     # Figura 6.5: media dei token misurati per richiesta.
-    input_tokens = [value(token_rows, c, "mean_input_tokens") for c in CONFIGURATIONS]
-    output_tokens = [value(token_rows, c, "mean_output_tokens") for c in CONFIGURATIONS]
-    fig, ax = plt.subplots(figsize=(7.8, 3.8), layout="constrained")
-    ax.bar(positions, input_tokens, color="#286DA8", label="Input")
-    ax.bar(positions, output_tokens, bottom=input_tokens, color="#DA8B1F", label="Output")
-    ax.set_xticks(positions, CONFIGURATIONS)
-    ax.set_ylabel("Token medi per richiesta")
-    ax.set_xlabel("Configurazione")
-    ax.legend(frameon=False)
-    common(ax)
-    fig.suptitle("Token di input e output per configurazione", fontsize=11)
-    save(fig, "figure_6_5_tokens.png")
+    if all(row["token_available"] for row in token_rows):
+        input_tokens = [value(token_rows, c, "mean_input_tokens") for c in CONFIGURATIONS]
+        output_tokens = [value(token_rows, c, "mean_output_tokens") for c in CONFIGURATIONS]
+        fig, ax = plt.subplots(figsize=(7.8, 3.8), layout="constrained")
+        ax.bar(positions, input_tokens, color="#286DA8", label="Input")
+        ax.bar(positions, output_tokens, bottom=input_tokens, color="#DA8B1F", label="Output")
+        ax.set_xticks(positions, CONFIGURATIONS)
+        ax.set_ylabel("Token medi per richiesta")
+        ax.set_xlabel("Configurazione")
+        ax.legend(frameon=False)
+        common(ax)
+        fig.suptitle("Token di input e output per configurazione", fontsize=11)
+        save(fig, "figure_6_5_tokens.png")
 
     # Figura 6.6: campioni GPU durante il run misurato.
-    fig, axes = plt.subplots(1, 2, figsize=(10.1, 3.8), layout="constrained")
-    for ax, field, ylabel, title in (
-        (axes[0], "mean_gpu_util_percent", "GPU media (%)", "Utilizzo GPU"),
-        (axes[1], "max_gpu_memory_mib", "VRAM massima (MiB)", "Memoria GPU"),
-    ):
-        ax.bar(positions, [value(gpu_rows, c, field) for c in CONFIGURATIONS],
-               color=[COLORS[c] for c in CONFIGURATIONS])
-        ax.set_xticks(positions, CONFIGURATIONS)
-        ax.set_ylabel(ylabel)
-        ax.set_title(title)
-        common(ax)
-    fig.suptitle("Campioni nvidia-smi ogni 1 s; intera GPU, Demo attiva", fontsize=11)
-    save(fig, "figure_6_6_gpu.png")
+    if gpu_rows:
+        configs_gpu = [row["configuration"] for row in gpu_rows]
+        gpu_positions = list(range(len(configs_gpu)))
+        fig, axes = plt.subplots(1, 2, figsize=(10.1, 3.8), layout="constrained")
+        for ax, field, ylabel, title in (
+            (axes[0], "mean_gpu_util_percent", "GPU media (%)", "Utilizzo GPU"),
+            (axes[1], "max_gpu_memory_mib", "VRAM massima (MiB)", "Memoria GPU"),
+        ):
+            ax.bar(gpu_positions, [value(gpu_rows, c, field) for c in configs_gpu],
+                   color=[COLORS[c] for c in configs_gpu])
+            ax.set_xticks(gpu_positions, configs_gpu)
+            ax.set_ylabel(ylabel)
+            ax.set_title(title)
+            common(ax)
+        subtitle = ("Campioni nvidia-smi ogni 1 s; intera GPU, Demo attiva"
+                    if sft_examples is None else "Campioni nvidia-smi delle risposte misurate")
+        fig.suptitle(subtitle, fontsize=11)
+        save(fig, "figure_6_6_gpu.png")
 
     # Figura 6.7: relazione descrittiva tra recall e durata totale.
     fig, ax = plt.subplots(figsize=(7.1, 4.1), layout="constrained")
@@ -775,7 +795,7 @@ def generate_figures(
     ax.bar([item - 0.18 for item in x], partial, 0.36, label="Copertura parziale", color="#DA8B1F")
     ax.bar([item + 0.18 for item in x], no_hit, 0.36, label="Nessuna fonte rilevante", color="#A64A69")
     ax.set_xticks(x, RETRIEVAL)
-    ax.set_ylabel("Numero di casi su 10")
+    ax.set_ylabel(f"Numero di casi su {len(cases) if sft_examples is not None else 10}")
     ax.set_xlabel("Configurazione")
     ax.set_yticks(range(0, max(partial + no_hit) + 1))
     ax.legend(frameon=False)
