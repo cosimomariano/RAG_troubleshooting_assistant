@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$DemoPath = "C:\Projects\opentelemetry-demo",
-    [string]$ModelName = "rag-thesis-ministral-fixed:v4",
+    [ValidateSet("rag-thesis-ministral-sft:v1")][string]$ModelName = "rag-thesis-ministral-sft:v1",
     [int]$DockerTimeoutSeconds = 180,
     [int]$DemoTimeoutSeconds = 300,
     [int]$OllamaTimeoutSeconds = 60,
@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $ExpectedDemoCommit = "dedc0178918e260823323b8d95005a8cb924b007"
 $ApiPort = 8000
 $ProjectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
-$Modelfile = Join-Path $ProjectRoot "thesis_evidence\configurazione\Modelfile.ministral-v4"
+$Modelfile = Join-Path $ProjectRoot "fineTuning\model\Modelfile"
 
 function Resolve-Executable {
     param([string]$Name, [string[]]$Candidates)

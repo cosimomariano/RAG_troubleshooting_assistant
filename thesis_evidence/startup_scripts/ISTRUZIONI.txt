@@ -1,6 +1,6 @@
 AVVIO DEL SISTEMA PER LE PROVE MANUALI
 
-Gli script sono predisposti per sistemi operativi Windows (PowerShell), le configurazioni applicative ascoltano su tutte le interfacce di rete alla porta TCP 8000 e usano il modello Ollama rag-thesis-ministral-fixed:v4.
+Gli script sono predisposti per sistemi operativi Windows (PowerShell), le configurazioni applicative ascoltano su tutte le interfacce di rete alla porta TCP 8000 e usano il modello Ollama rag-thesis-ministral-sft:v1.
 
 1. Aprire una finestra PowerShell e spostarsi nella cartella:
 	

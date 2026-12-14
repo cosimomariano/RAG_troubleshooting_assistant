@@ -26,14 +26,14 @@ try {
 catch {
     throw "Ollama non risponde. Eseguire prima 00_avvia_servizi.ps1."
 }
-if ("rag-thesis-ministral-fixed:v4" -notin @($ollamaTags.models | ForEach-Object { $_.name })) {
-    throw "Il modello rag-thesis-ministral-fixed:v4 non e' disponibile. Eseguire prima 00_avvia_servizi.ps1."
+if ("rag-thesis-ministral-sft:v1" -notin @($ollamaTags.models | ForEach-Object { $_.name })) {
+    throw "Il modello rag-thesis-ministral-sft:v1 non e' disponibile. Eseguire prima 00_avvia_servizi.ps1."
 }
 
 $env:SERVER_HOST = "0.0.0.0"
 $env:SERVER_PORT = "$Port"
 $env:OLLAMA_BASE_URL = "http://127.0.0.1:11434"
-$env:OLLAMA_MODEL = "rag-thesis-ministral-fixed:v4"
+$env:OLLAMA_MODEL = "rag-thesis-ministral-sft:v1"
 $env:RETRIEVAL_MODE = "dense"
 $env:RETRIEVAL_TOP_K = "5"
 $env:RERANKER_ENABLED = "false"
