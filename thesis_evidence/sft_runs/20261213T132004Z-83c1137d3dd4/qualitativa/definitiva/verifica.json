@@ -1,0 +1,15 @@
+{
+  "run_id": "20261213T132004Z-83c1137d3dd4",
+  "n": 250,
+  "n_per_config": {
+    "E0": 50,
+    "E1": 50,
+    "E2": 50,
+    "E3": 50,
+    "E4": 50
+  },
+  "source_xlsx_sha256": "b5da7a363e5a91353bec22f981395996bb5232513a2bbd22e071a6d17c44aca8",
+  "mapping_sha256": "d0a116324cd8d881a2721e49ec8f9c622e19123b9d38068915382075373adae5",
+  "human_review": "Utente dichiara di aver analizzato tutte le valutazioni e di ritenerle corrette; non è una valutazione umana indipendente.",
+  "notes": "Nessuna nota, su richiesta. Nessun giudizio modificato durante aggregazione."
+}

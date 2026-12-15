@@ -1,0 +1,5 @@
+RISULTATI QUALITATIVI SFT – run 20261213T132004Z-83c1137d3dd4
+
+Origine: VALUTAZIONE_SFT_SENZA_NOTE.xlsx, proposte AI revisionate e confermate dall’autore; associazione tramite mappature/valutazione_sft.csv nel pacchetto qualitativo. 50 risposte per configurazione. Nessuna modifica ai giudizi. N/A per citazioni E0 escluso dalla media. Le categorie di errore principale sono mutuamente esclusive, non equivalgono a una rilevazione di tutti gli errori. In particolare i 12 casi E0 con identificativi senza fonte rilevati automaticamente non coincidono con le 2 etichette INVALID_CITATION assegnate come errore principale. Non è stato svolto un secondo giudizio indipendente. I dati sono descrittivi; i 50 casi condividono cinque catture di incidente. Non attribuire differenze rispetto allo storico al fine-tuning: mapping RAG standard incompleto, cinque contesti divergenti, comparabilità dei modelli e indipendenza delle catture non dimostrate.
+
+Le tabelle 6.4, 6.5 e 6.10 e la figura 6.3 sono destinate alla revisione del capitolo 6. Le altre figure sono complementari. I CSV hanno separatore punto e virgola, codifica UTF-8 BOM.
