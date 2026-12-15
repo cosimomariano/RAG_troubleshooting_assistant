@@ -1,0 +1,51 @@
+Comparabilità del retrieval
+
+Test definitivo. Recall@5 standard riportato → ricalcolo SFT, delta SFT meno standard:
+E1 0,400 → 0,410 (+0,010)
+E2 0,710 → 0,700 (−0,010)
+E3 0,580 → 0,600 (+0,020)
+E4 0,510 → 0,490 (−0,020)
+I valori standard sono quelli forniti nella richiesta. I valori SFT sono ricalcolati
+dai JSONL con ground truth documentale, cinque posizioni e deduplicazione storica.
+
+Ricerca mirata in repository, risultati/evidenze locali, cartella delle catture e
+directory utente pertinenti, con controllo dei percorsi nel Git. Non sono emersi
+E0_cases.jsonl–E4_cases.jsonl, mappa originale con configurazioni e manifesto dello
+standard da 250 risposte. Il manifesto standard trovato riguarda il pilota.
+Il ZIP già presente riguarda il test SFT. La scheda 02 conserva però i 250 record
+annotati e, per 200 risposte con fonti, l'ordine dei cinque chunk nel campo H.
+La mappa parziale associa 250 evaluation_id ai 50 case_id, cinque ciascuno, usando
+domanda, contesto nella scheda/dataset o revisione 01 e, dove necessario, la chiave
+esatta domanda + causa attesa + risposta attesa + documenti. È stato possibile
+individuare una sola riga senza fonti per ogni caso (E0 secondo il protocollo).
+Le 200 configurazioni RAG rimangono senza etichetta verificata. La risposta generata
+non è stata usata per l'associazione.
+
+Pilota. Le 40 graduatorie etichettate E1–E4 coincidono per caso e ordine dei percorsi
+documentali. Lo storico del pilota non riporta gli ID dei chunk in questo file.
+
+Test. Sui 45 casi il cui contesto nella scheda standard coincide con quello del
+dataset SFT, le quattro graduatorie complete coincidono come multinsieme di
+sequenze ordinate di chunk_id, cioè 180 su 180 senza assumere le etichette E1–E4.
+Nei cinque casi con contesto diverso, coincide 1 graduatoria su 20:
+- test_cart_failure_10
+- test_product_catalog_failure_01
+- test_product_catalog_failure_02
+- test_product_catalog_failure_08
+- test_product_catalog_failure_10
+Le differenze sono concentrate nei casi con contesto diverso nella scheda. Questo
+confronto non prova che i contesti revisionati siano quelli ricevuti dall'inferenza
+standard e non consente un confronto appaiato E1–E4 nel test definitivo. La presenza
+di versioni diverse dei contesti va dichiarata prima di scrivere «a parità di input»
+per l'intero test. Il retrieval precede la generazione, quindi i delta di Recall@5
+non sono evidenza di un effetto del fine-tuning.
+
+Gli SHA-256 di dense.index e chunks.json coincidono col manifesto standard del
+pilota. Nei due run SFT coincidono configurazioni, versioni registrate e snapshot:
+intfloat/multilingual-e5-base d128750597153bb5987e10b1c3493a34e5a4502a
+cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 1427fd652930e4ba29e8149678df786c240d8825
+sentence-transformers 6.1.0, transformers 5.17.0, FAISS CPU 1.15.1 e rank-bm25
+0.2.2. Il manifesto storico disponibile indica Top-K 5 e 20 candidati ma non
+contiene versioni di encoder, reranker e dipendenze del test standard. Per una
+riconciliazione definitiva servono mappa, ranking e input effettivamente inviati
+nel run storico.

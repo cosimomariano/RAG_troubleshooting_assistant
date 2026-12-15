@@ -1,0 +1,13 @@
+﻿training_split,benchmark_split,field,pairs,exact_normalized,benchmark_contained,flagged,capture_ids_explicit_training,capture_id_intersections
+train,development,question,640,0,0,0,0,0
+train,development,incident_context,640,0,0,0,0,0
+train,development,expected_answer,640,0,0,0,0,0
+train,test,question,3200,0,0,0,0,0
+train,test,incident_context,3200,0,0,0,0,0
+train,test,expected_answer,3200,0,0,0,0,0
+validation,development,question,160,0,0,0,0,0
+validation,development,incident_context,160,0,0,0,0,0
+validation,development,expected_answer,160,0,0,0,0,0
+validation,test,question,800,0,0,0,0,0
+validation,test,incident_context,800,0,0,0,0,0
+validation,test,expected_answer,800,0,0,0,0,0

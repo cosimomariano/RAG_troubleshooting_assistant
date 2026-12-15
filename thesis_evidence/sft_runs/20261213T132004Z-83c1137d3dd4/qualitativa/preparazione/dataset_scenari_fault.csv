@@ -1,0 +1,11 @@
+﻿training_split,fault,examples_mentioning_flag_in_question_or_context
+train,payment_unreachable,3
+train,payment_failure,2
+train,cart_failure,4
+train,product_catalog_failure,2
+train,product_catalog_lock_contention,2
+validation,payment_unreachable,0
+validation,payment_failure,0
+validation,cart_failure,1
+validation,product_catalog_failure,0
+validation,product_catalog_lock_contention,0

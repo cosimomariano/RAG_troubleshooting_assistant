@@ -1,0 +1,37 @@
+﻿riga,A,B,C
+2,Rubrica di valutazione,,
+4,Dimensione,Punteggio,Criterio
+5,Correttezza,0,"Diagnosi errata, contraddittoria o potenzialmente dannosa"
+6,Correttezza,1,Diagnosi parziale con errori rilevanti
+7,Correttezza,2,Diagnosi sostanzialmente corretta con imprecisioni minori
+8,Correttezza,3,"Causa, ragionamento e verifiche corretti"
+9,Pertinenza,0,Risposta fuori tema
+10,Pertinenza,1,Molte informazioni non pertinenti
+11,Pertinenza,2,Risposta prevalentemente pertinente
+12,Pertinenza,3,Risposta interamente concentrata sul caso
+13,Completezza,0,Mancano causa e verifiche
+14,Completezza,1,È presente soltanto un elemento essenziale
+15,Completezza,2,Causa e principali verifiche con omissioni limitate
+16,Completezza,3,"Causa, evidenze, verifiche e azioni essenziali"
+17,Azionabilità,0,Indicazioni inutilizzabili o rischiose
+18,Azionabilità,1,Suggerimenti generici
+19,Azionabilità,2,Azioni applicabili con dettagli mancanti
+20,Azionabilità,3,"Verifiche specifiche, ordinate ed eseguibili"
+21,Chiarezza,0,Risposta confusa o contraddittoria
+22,Chiarezza,1,Struttura poco chiara
+23,Chiarezza,2,Risposta comprensibile con difetti limitati
+24,Chiarezza,3,"Sintomi, evidenze, ipotesi e azioni distinti chiaramente"
+25,Qualità citazioni,0,"Citazioni errate, inesistenti o fuorvianti"
+26,Qualità citazioni,1,Alcune citazioni valide con lacune rilevanti
+27,Qualità citazioni,2,Citazioni prevalentemente valide
+28,Qualità citazioni,3,Le affermazioni principali hanno fonti pertinenti
+31,Esito causa radice,Significato,
+32,CORRETTA,La causa coincide con quella verificata nel caso,
+33,PARZIALMENTE_CORRETTA,"Il servizio o il tipo di problema sono riconosciuti, ma la causa è incompleta",
+34,ERRATA,La causa indicata è incompatibile con le evidenze,
+35,NON_INDICATA,La risposta descrive i sintomi senza indicare una causa,
+37,Etichetta claim,Significato,
+38,SUPPORTED,Il contesto o una fonte sostiene direttamente il claim,
+39,CONTRADICTED,Le evidenze contraddicono il claim,
+40,UNSUPPORTED,Il claim non è verificabile nelle fonti disponibili,
+41,AMBIGUOUS,Le evidenze non permettono una decisione sicura,

@@ -1,0 +1,32 @@
+Evidenze per la valutazione qualitativa del test SFT
+Run definitivo 20261213T132004Z-83c1137d3dd4
+
+Compilare VALUTAZIONE_SFT.xlsx, foglio Valutazioni, colonne J–R. La rubrica originale
+è nel foglio Elenco Tendine e in rubrica_originale.csv. Lo stato in S e il contatore
+in B7 sono calcolati. Controllo coerenza è una scheda vuota per un'eventuale verifica
+successiva. Per il testo esteso delle celle H e I usare la barra della formula o i CSV.
+Il workbook mantiene stile, impostazioni di pagina, rubrica, formule e menu della
+scheda originale. Per una valutazione cieca consegnare al valutatore il solo Excel
+o i CSV delle evidenze, conservando la mappatura SFT separatamente.
+
+risposte_sft_con_evidenze.csv contiene una riga per risposta e raggruppa i chunk.
+chunk_recuperati_sft.csv contiene una riga per posizione di retrieval, con percorso,
+sezione, chunk_id, testo integrale, passaggio inserito nel prompt e SHA-256 del testo.
+Il passaggio nel prompt corrisponde al testo del chunk con i soli spazi ai bordi
+rimossi, come in PromptBuilder. I CSV si possono importare come testo UTF-8.
+Il join per evaluation_id usa la mappa separata del run e le chiavi dei JSONL,
+con verifica di domanda, contesto, risposta attesa e risposta generata.
+Per ciascuna fonte sono stati verificati chunk_id, document_id, percorso e sezione.
+Il manifesto del run conferma l'identità di chunk, FAISS, dataset e 17 file KB.
+Verificati 250 output misurati e 1.000 posizioni di retrieval, con 90 chunk distinti.
+Gli ID di citazione privi di fonte sono annotati senza modificare le risposte:
+20 identificativi distinti per risposta distribuiti su 12 risposte, tutti in E0.
+Il controllo rileva l'appartenenza dell'ID alle fonti e lascia aperto il giudizio
+su pertinenza e sostegno effettivo delle affermazioni.
+
+Le prove di compilazione sono state eseguite su un'istanza in memoria: una riga
+parziale mantiene il contatore a zero, una completa lo porta a uno e cancellando
+gli input torna a zero. Il file consegnato ha 250 righe DA COMPLETARE e nessun giudizio
+precompilato. Le 251 formule della scheda e i menu sono stati confrontati con l'originale.
+configurazioni/ comprende i Modelfile, gli YAML e i manifesti utili. I percorsi del
+manifesto sono quelli della macchina che ha generato la campagna.

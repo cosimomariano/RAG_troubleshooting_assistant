@@ -1,0 +1,114 @@
+{
+  "risposte": 250,
+  "fonti": 1000,
+  "chunk_distinti": 90,
+  "sha256_chunks": "e397f1c8797bae1d76f016431d2ce5aa07398e4e42acda92a5ad6d0fa6b0bf26",
+  "sha256_indice": "c2fceaed551d938c9a73ee7b0c0672e8959b3628cf672be250f9d64fd7be6a10",
+  "file_kb_verificati": 17,
+  "citazioni_senza_fonte": [
+    {
+      "evaluation_id": "SFT-0023",
+      "citation_id": "FONTE_1"
+    },
+    {
+      "evaluation_id": "SFT-0031",
+      "citation_id": "FONTE_1"
+    },
+    {
+      "evaluation_id": "SFT-0031",
+      "citation_id": "FONTE_2"
+    },
+    {
+      "evaluation_id": "SFT-0049",
+      "citation_id": "FONTE_1"
+    },
+    {
+      "evaluation_id": "SFT-0049",
+      "citation_id": "FONTE_2"
+    },
+    {
+      "evaluation_id": "SFT-0051",
+      "citation_id": "FONTE_1"
+    },
+    {
+      "evaluation_id": "SFT-0051",
+      "citation_id": "FONTE_2"
+    },
+    {
+      "evaluation_id": "SFT-0053",
+      "citation_id": "FONTE_1"
+    },
+    {
+      "evaluation_id": "SFT-0053",
+      "citation_id": "FONTE_2"
+    },
+    {
+      "evaluation_id": "SFT-0066",
+      "citation_id": "FONTE_1"
+    },
+    {
+      "evaluation_id": "SFT-0103",
+      "citation_id": "FONTE_1"
+    },
+    {
+      "evaluation_id": "SFT-0103",
+      "citation_id": "FONTE_2"
+    },
+    {
+      "evaluation_id": "SFT-0182",
+      "citation_id": "FONTE_1"
+    },
+    {
+      "evaluation_id": "SFT-0182",
+      "citation_id": "FONTE_2"
+    },
+    {
+      "evaluation_id": "SFT-0202",
+      "citation_id": "FONTE_1"
+    },
+    {
+      "evaluation_id": "SFT-0202",
+      "citation_id": "FONTE_2"
+    },
+    {
+      "evaluation_id": "SFT-0223",
+      "citation_id": "FONTE_1"
+    },
+    {
+      "evaluation_id": "SFT-0223",
+      "citation_id": "FONTE_2"
+    },
+    {
+      "evaluation_id": "SFT-0230",
+      "citation_id": "FONTE_1"
+    },
+    {
+      "evaluation_id": "SFT-0236",
+      "citation_id": "FONTE_1"
+    }
+  ],
+  "standard_casi_associati": 250,
+  "standard_non_associati": [],
+  "standard_e0_inferibile_da_assenza_fonti": true,
+  "standard_ranking_con_fonti": 200,
+  "contesti_standard_identici": 225,
+  "rank_test_corrispondenze_senza_etichette": 181,
+  "pilota_ranking_documentali_identici": 40,
+  "training_sha256": {
+    "train": "8dad3b4656e92dbe535d81aca7dfcbeb31e29e42c66771075e3c2d091ce104fd",
+    "validation": "c6274b24f591b8a9e716b78adcea346a6d747cc77131686502680f96e48bfde5"
+  },
+  "rubrica_standard_sha256": "598223e31214d4fad44743d7b7fce4223f40417d4c3e6eb80e6cc4e0aad0824d",
+  "casi_con_contesto_storico_diverso": [
+    "test_cart_failure_10",
+    "test_product_catalog_failure_01",
+    "test_product_catalog_failure_02",
+    "test_product_catalog_failure_08",
+    "test_product_catalog_failure_10"
+  ],
+  "coppie_ordinate_contesto_uguale": 180,
+  "coppie_ordinate_contesto_diverso": 1,
+  "risposte_con_citazioni_senza_fonte": 12,
+  "coppie_textual_screening": 14400,
+  "domande_development_riusate_nel_test": 10
+}

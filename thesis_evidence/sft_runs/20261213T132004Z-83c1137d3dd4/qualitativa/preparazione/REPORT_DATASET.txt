@@ -1,0 +1,36 @@
+Verifica di sovrapposizione e provenienza
+
+Sono stati analizzati i file effettivi di addestramento (64 esempi), validazione SFT
+(16), development (10) e test (50). I file SFT corrispondono agli SHA-256 del report
+di addestramento. Gli input di benchmark e il catalogo corrispondono agli hash
+storici. Sono state estratte domanda, contesto e risposta attesa, separandole
+dal template e dai chunk comuni dei prompt SFT.
+
+Screening deterministico con 4.800 coppie per campo, per 14.400 confronti complessivi. Normalizzazione Unicode
+NFKC, casefold, token di parola, spazi uniformi. Confronti per uguaglianza, inclusione
+dell'intero campo del benchmark (almeno sette token distinti), SequenceMatcher
+sui caratteri con autojunk disattivato e Jaccard sui token. Per le risposte attese
+si confrontano il testo combinato e i singoli campi/testi delle verifiche SFT.
+I criteri di segnalazione lessicale erano similarità caratteri ≥0,72 o Jaccard ≥0,60,
+oltre alle corrispondenze esatte o di inclusione. Nessun paio ha soddisfatto i criteri.
+dataset_massimi_per_gruppo.csv mostra i picchi per split e campo. Poiché non ci sono
+candidati sopra soglia, dataset_candidati.csv riporta gli stessi massimi per revisione.
+
+La verifica mirata dei massimi mostra formulazioni simili per fault diversi,
+scenari vicini di errore Charge/EmptyCart e istruzioni operative comuni. Ad esempio,
+train 6 e test_payment_failure_03 descrivono entrambi un errore Charge, con evidenze
+testuali diverse. Train 17 e test_cart_failure_01 condividono la verifica con flag
+disattivato. Tutti e cinque i fault del benchmark sono menzionati nelle domande o
+nei contesti del training. Questo documenta sovrapposizione di dominio e conoscenza
+operativa. Lo screening lessicale può mancare parafrasi profonde ed equivalenze
+semantiche e non dimostra l'indipendenza degli esempi SFT.
+
+Nel catalogo, sviluppo e test hanno capture_id distinti. Le 10 domande del pilota
+ricompaiono nel test con la medesima risposta attesa ma con contesti e capture_id
+diversi. Le risposte attese identiche compaiono in 90 coppie sviluppo/test, perché
+sono condivise da più domande dello stesso scenario. Questo limita l'indipendenza
+delle formulazioni e va riportato separatamente dal confronto SFT–benchmark.
+I file di addestramento e validazione SFT contengono prompt e output, senza
+identificativi CAP espliciti. La provenienza da catture comuni con i set di benchmark
+resta indeterminata. Serve la tracciabilità delle sorgenti usate per costruire
+ciascun esempio di fine-tuning per escluderla.
